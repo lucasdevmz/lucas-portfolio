@@ -64,7 +64,7 @@ function Footer() {
           transition={{ duration: 0.7, delay: 0.15 }}
         >
           <p>
-            © {new Date().getFullYear()} Lucas. {t('footer.copyright')}
+            © {new Date().getFullYear()} Lucas Manuel Alface. {t('footer.copyright')}
           </p>
 
           <p>Full-Stack Developer</p>

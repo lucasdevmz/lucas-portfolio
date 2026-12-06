@@ -8,15 +8,15 @@
   },
   "hero": {
     "role": "Full-Stack Developer",
-    "title": "I turn ideas into complete web applications.",
+    "title": "I turn ideas into complete web applications",
     "description": "I build tailored digital solutions, from intuitive interfaces to APIs and databases, focusing on each business's needs.",
     "projectsButton": "View projects",
     "contactButton": "Discuss a project"
   },
   "about": {
     "label": "About me",
-    "title": "Development focused on real-world solutions.",
-    "description": "I am a Full-Stack Developer who has been building personal projects to apply and expand my web development knowledge. My work covers interface development, APIs and database integration, with a focus on creating organised, functional solutions tailored to each project's needs."
+    "title": "Development focused on real-world solutions",
+    "description": "I'm a Full-Stack Developer focused on turning business needs into efficient digital solutions. I build end-to-end web applications, combining intuitive and responsive interfaces, secure APIs, and well-structured databases. I value code quality, performance, and maintainability, creating functional, scalable solutions designed to solve real-world problems."
   },
   "skills": {
     "label": "Skills",
@@ -30,44 +30,44 @@
       "tools": "Tools"
     }
   },
+
   "projects": {
     "label": "Portfolio",
-    "title": "Featured projects",
-    "description": "Some of the projects I have been working on, applying my frontend and backend development knowledge.",
-    "api": {
-      "category": "Backend Development",
-      "title": "Ecomba API",
-      "description": "An e-commerce API built with Node.js, TypeScript, Express, Prisma and PostgreSQL.",
-      "explore": "Explore API",
-      "server": "Access server",
+    "title": "Featured Projects",
+    "description": "A selection of projects showcasing my experience in web application development, from modern user interfaces to APIs and data management solutions.",
+    "ecomba": {
+      "category": "Full-Stack Development · E-commerce",
+      "title": "Ecomba",
+      "description": "An end-to-end e-commerce platform featuring an online storefront, an administrative dashboard and a REST API for catalogue management, orders and store configuration.",
+      "explore": "View gallery",
+      "demo": "View live demo",
       "gallery": {
-        "products": "GET — Retrieve products",
-        "categories": "GET — Retrieve categories",
-        "login": "POST — Authentication",
-        "createProduct": "POST — Create product"
+        "storefront": "Online storefront",
+        "admin": "Administrative dashboard",
+        "apiProducts": "API — Retrieve products",
+        "apiCategories": "API — Retrieve categories",
+        "apiLogin": "API — Authentication",
+        "apiCreateProduct": "API — Create product"
       }
     },
-    "admin": {
-      "category": "Frontend Development",
-      "title": "Ecomba Admin",
-      "description": "An administrative dashboard for managing an online store, built with React and TypeScript.",
-      "explore": "Explore project",
+    "clientflow": {
+      "category": "Full-Stack Development · Client Management",
+      "title": "ClientFlow",
+      "description": "A web application designed to centralise client and service management, with an administrative interface that makes information easier to access and organise.",
+      "explore": "View gallery",
+      "demo": "View live demo",
       "gallery": {
-        "overview": "Overview",
-        "products": "Product management",
-        "categories": "Category management",
-        "orders": "Order management",
-        "orderDetails": "Order details",
-        "clients": "Customer management",
-        "payments": "Payment management",
-        "deactivatedProduct": "Product deactivation"
+        "home": "Homepage",
+        "overview": "Administrative dashboard",
+        "clients": "Client management",
+        "services": "Service management"
       }
     },
     "digitalStore": {
-      "category": "Frontend | E-commerce demo",
+      "category": "Frontend Development · E-commerce",
       "title": "Digital Store",
-      "description": "A demo online store featuring a product catalogue, filters, shopping cart, simulated checkout and administrative dashboard.",
-      "explore": "Explore project",
+      "description": "A demo online store featuring a product catalogue, category navigation, product detail pages, a shopping cart and simulated checkout, complemented by an administrative dashboard.",
+      "explore": "View gallery",
       "demo": "View live demo",
       "gallery": {
         "home": "Homepage",

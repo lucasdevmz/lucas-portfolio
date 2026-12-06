@@ -16,7 +16,7 @@
   "about": {
     "label": "Sobre mim",
     "title": "Desenvolvimento com foco em soluções reais",
-    "description": "Sou Full-Stack Developer e tenho desenvolvido projectos pessoais para aplicar e aprofundar os meus conhecimentos em desenvolvimento web. O meu trabalho abrange a criação de interfaces, APIs e integração com bases de dados, procurando construir soluções organizadas, funcionais e adaptadas às necessidades de cada projecto."
+    "description": "Sou Full-Stack Developer focado em transformar necessidades de negócio em soluções digitais eficientes. Desenvolvo aplicações web de ponta a ponta, combinando interfaces intuitivas e responsivas, APIs seguras e bases de dados estruturadas. Valorizo a qualidade do código, o desempenho e a manutenibilidade, criando soluções funcionais, escaláveis e orientadas para resolver problemas reais."
   },
   "skills": {
     "label": "Competências",
@@ -33,48 +33,47 @@
   "projects": {
     "label": "Portfólio",
     "title": "Projectos em destaque",
-    "description": "Alguns dos projectos em que tenho trabalhado, aplicando conhecimentos de desenvolvimento frontend e backend.",
-    "api": {
-      "category": "Desenvolvimento Backend",
-      "title": "Ecomba API",
-      "description": "API para comércio electrónico, desenvolvida com Node.js, TypeScript, Express, Prisma e PostgreSQL.",
-      "explore": "Explorar API",
-      "server": "Aceder ao servidor",
+    "description": "Uma selecção de projectos que demonstra a minha experiência no desenvolvimento de aplicações web, desde interfaces modernas a APIs e soluções de gestão de dados.",
+    "ecomba": {
+      "category": "Desenvolvimento Full-Stack · Comércio electrónico",
+      "title": "Ecomba",
+      "description": "Plataforma de comércio electrónico desenvolvida de ponta a ponta, com loja online, painel de administração e API REST para gestão do catálogo, encomendas e configurações da loja.",
+      "explore": "Ver galeria",
+      "demo": "Ver demonstração",
       "gallery": {
-        "products": "GET — Consultar produtos",
-        "categories": "GET — Consultar categorias",
-        "login": "POST — Autenticação",
-        "createProduct": "POST — Criar produto"
+        "storefront": "Loja online",
+        "admin": "Painel de administração",
+        "apiProducts": "API — Consultar produtos",
+        "apiCategories": "API — Consultar categorias",
+        "apiLogin": "API — Autenticação",
+        "apiCreateProduct": "API — Criar produto"
       }
     },
-    "admin": {
-      "category": "Desenvolvimento Frontend",
-      "title": "Ecomba Admin",
-      "description": "Painel administrativo para gestão de uma loja online, desenvolvido com React e TypeScript.",
-      "explore": "Explorar projecto",
+    "clientflow": {
+      "category": "Desenvolvimento Full-Stack · Gestão de clientes",
+      "title": "ClientFlow",
+      "description": "Aplicação web para centralizar a gestão de clientes e serviços, com uma interface administrativa que facilita a consulta e organização da informação.",
+      "explore": "Ver galeria",
+      "demo": "Ver demonstração",
       "gallery": {
-        "overview": "Visão geral",
-        "products": "Gestão de produtos",
-        "categories": "Gestão de categorias",
-        "orders": "Gestão de encomendas",
-        "orderDetails": "Detalhes da encomenda",
+        "home": "Página inicial",
+        "overview": "Painel de administração",
         "clients": "Gestão de clientes",
-        "payments": "Gestão de pagamentos",
-        "deactivatedProduct": "Desactivação de produto"
+        "services": "Gestão de serviços"
       }
     },
     "digitalStore": {
-      "category": "Frontend | E-commerce demonstrativo",
+      "category": "Desenvolvimento Frontend · Comércio electrónico",
       "title": "Digital Store",
-      "description": "Loja online demonstrativa com catálogo de produtos, filtros, carrinho de compras, checkout simulado e painel administrativo.",
-      "explore": "Explorar projecto",
+      "description": "Loja online demonstrativa com catálogo de produtos, navegação por categorias, páginas de detalhe, carrinho de compras e checkout simulado, acompanhada por um painel de administração.",
+      "explore": "Ver galeria",
       "demo": "Ver demonstração",
       "gallery": {
         "home": "Página inicial",
         "categories": "Categorias de produtos",
         "product": "Detalhes do produto",
         "cart": "Carrinho de compras",
-        "checkout": "Checkout",
+        "checkout": "Finalização da compra",
         "admin": "Visão geral do painel administrativo",
         "adminProducts": "Gestão de produtos",
         "adminOrders": "Gestão de encomendas"

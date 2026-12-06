@@ -2,28 +2,26 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { X, ChevronLeft, ChevronRight, ExternalLink } from 'lucide-react'
-import overviewImage from '../assets/projects/review.png'
-import apiProductsImage from '../assets/projects/ecomba-api/get-products.png'
-import digitalStoreHomeImage from '../assets/projects/digital-store/home.png'
-import { apiImages, adminImages, digitalStoreImages } from '../utils/apiImages'
-
-const apiUrl = ''
+import { ecombaImages, clientflowImages, digitalStoreImages } from '../utils/apiImages'
 const digitalStoreUrl = 'https://digital-store-red.vercel.app/'
+const ecombaUrl = 'https://ecomba.vercel.app/'
+const clientflowUrl = 'https://clientflow-web-fovm.vercel.app/'
 
-type GalleryProject = 'api' | 'admin' | 'digitalStore'
+type GalleryProject = 'ecomba' | 'clientflow' | 'digitalStore'
 
 function ProjectsSection() {
   const { t } = useTranslation()
   const shouldReduceMotion = useReducedMotion()
 
   const [selectedProject, setSelectedProject] = useState<GalleryProject | null>(null)
+  const [activeProject, setActiveProject] = useState<GalleryProject>('ecomba')
   const [selectedImage, setSelectedImage] = useState<number | null>(null)
 
   const currentImages =
-    selectedProject === 'api'
-      ? apiImages
-      : selectedProject === 'admin'
-        ? adminImages
+    selectedProject === 'ecomba'
+      ? ecombaImages
+      : selectedProject === 'clientflow'
+        ? clientflowImages
         : digitalStoreImages
 
   const openGallery = (project: GalleryProject) => {
@@ -91,7 +89,8 @@ function ProjectsSection() {
         </motion.p>
 
         <motion.div
-          className="projects-grid"
+          className={`projects-grid projects-grid--active-${activeProject}`}
+          onMouseLeave={() => setActiveProject('ecomba')}
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, amount: 0.1 }}
@@ -99,20 +98,21 @@ function ProjectsSection() {
             staggerChildren: shouldReduceMotion ? 0 : 0.15,
           }}
         >
+          {/* ECOMBA — PROJECTO PRINCIPAL */}
           <motion.article
-            className="project-card"
+            className={`project-card project-card--ecomba ${activeProject === 'ecomba' ? 'is-active' : ''}`}
             variants={cardVariants}
-            whileHover={shouldReduceMotion ? undefined : { y: -6, transition: { duration: 0.25 } }}
+            onMouseEnter={() => setActiveProject('ecomba')}
           >
             <button
               type="button"
               className="project-preview project-image-preview"
-              onClick={() => openGallery('api')}
-              aria-label={`${t('projects.gallery.view')}: Ecomba API`}
+              onClick={() => openGallery('ecomba')}
+              aria-label={`${t('projects.gallery.view')}: Ecomba`}
             >
               <motion.img
-                src={apiProductsImage}
-                alt={t('projects.api.gallery.products')}
+                src={ecombaImages[0].src}
+                alt={t('projects.ecomba.gallery.storefront')}
                 whileHover={shouldReduceMotion ? undefined : { scale: 1.04 }}
                 transition={{ duration: 0.4 }}
               />
@@ -120,54 +120,55 @@ function ProjectsSection() {
             </button>
 
             <div className="project-content">
-              <p className="project-category">{t('projects.api.category')}</p>
+              <p className="project-category">{t('projects.ecomba.category')}</p>
 
-              <h3>{t('projects.api.title')}</h3>
+              <h3>{t('projects.ecomba.title')}</h3>
 
-              <p className="project-description">{t('projects.api.description')}</p>
+              <p className="project-description">{t('projects.ecomba.description')}</p>
 
               <div className="project-technologies">
-                {['Node.js', 'TypeScript', 'Express', 'PostgreSQL', 'Prisma'].map((technology) => (
-                  <span key={technology}>{technology}</span>
-                ))}
+                {['React', 'TypeScript', 'Node.js', 'Express', 'Prisma', 'PostgreSQL'].map(
+                  (technology) => (
+                    <span key={technology}>{technology}</span>
+                  ),
+                )}
               </div>
 
               <button
                 type="button"
                 className="project-gallery-button"
-                onClick={() => openGallery('api')}
+                onClick={() => openGallery('ecomba')}
               >
-                {t('projects.api.explore')}
+                {t('projects.ecomba.explore')}
               </button>
-
-              {apiUrl && (
-                <a
-                  href={apiUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="project-explore-button"
-                >
-                  {t('projects.api.server')}
-                  <ExternalLink size={16} />
-                </a>
-              )}
+              <a
+                href={ecombaUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="project-explore-button"
+              >
+                {' '}
+                {t('projects.ecomba.demo')}
+                <ExternalLink size={16} />
+              </a>
             </div>
           </motion.article>
 
+          {/* CLIENTFLOW */}
           <motion.article
-            className="project-card"
+            className={`project-card project-card--clientflow ${activeProject === 'clientflow' ? 'is-active' : ''}`}
             variants={cardVariants}
-            whileHover={shouldReduceMotion ? undefined : { y: -6, transition: { duration: 0.25 } }}
+            onMouseEnter={() => setActiveProject('clientflow')}
           >
             <button
               type="button"
               className="project-preview project-image-preview"
-              onClick={() => openGallery('admin')}
-              aria-label={`${t('projects.gallery.view')}: Ecomba Admin`}
+              onClick={() => openGallery('clientflow')}
+              aria-label={`${t('projects.gallery.view')}: ClientFlow`}
             >
               <motion.img
-                src={overviewImage}
-                alt={t('projects.admin.gallery.overview')}
+                src={clientflowImages[0].src}
+                alt={t('projects.clientflow.gallery.home')}
                 whileHover={shouldReduceMotion ? undefined : { scale: 1.04 }}
                 transition={{ duration: 0.4 }}
               />
@@ -175,14 +176,23 @@ function ProjectsSection() {
             </button>
 
             <div className="project-content">
-              <p className="project-category">{t('projects.admin.category')}</p>
+              <p className="project-category">{t('projects.clientflow.category')}</p>
 
-              <h3>{t('projects.admin.title')}</h3>
+              <h3>{t('projects.clientflow.title')}</h3>
 
-              <p className="project-description">{t('projects.admin.description')}</p>
+              <p className="project-description">{t('projects.clientflow.description')}</p>
 
               <div className="project-technologies">
-                {['React', 'TypeScript', 'CSS', 'Vite'].map((technology) => (
+                {[
+                  'React',
+                  'TypeScript',
+                  'Vite',
+                  'Tailwind CSS',
+                  'Node.js',
+                  'Express',
+                  'Prisma',
+                  'PostgreSQL',
+                ].map((technology) => (
                   <span key={technology}>{technology}</span>
                 ))}
               </div>
@@ -190,17 +200,28 @@ function ProjectsSection() {
               <button
                 type="button"
                 className="project-gallery-button"
-                onClick={() => openGallery('admin')}
+                onClick={() => openGallery('clientflow')}
               >
-                {t('projects.admin.explore')}
+                {t('projects.clientflow.explore')}
               </button>
+              <a
+                href={clientflowUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="project-explore-button"
+              >
+                {' '}
+                {t('projects.clientflow.demo')}
+                <ExternalLink size={16} />
+              </a>
             </div>
           </motion.article>
 
+          {/* DIGITAL STORE */}
           <motion.article
-            className="project-card"
+            className={`project-card project-card--digital-store ${activeProject === 'digitalStore' ? 'is-active' : ''}`}
             variants={cardVariants}
-            whileHover={shouldReduceMotion ? undefined : { y: -6, transition: { duration: 0.25 } }}
+            onMouseEnter={() => setActiveProject('digitalStore')}
           >
             <button
               type="button"
@@ -209,7 +230,7 @@ function ProjectsSection() {
               aria-label={`${t('projects.gallery.view')}: Digital Store`}
             >
               <motion.img
-                src={digitalStoreHomeImage}
+                src={digitalStoreImages[0].src}
                 alt={t('projects.digitalStore.gallery.home')}
                 whileHover={shouldReduceMotion ? undefined : { scale: 1.04 }}
                 transition={{ duration: 0.4 }}
@@ -254,6 +275,7 @@ function ProjectsSection() {
         </motion.div>
       </div>
 
+      {/* GALERIA */}
       <AnimatePresence>
         {selectedProject !== null && selectedImage !== null && (
           <motion.div

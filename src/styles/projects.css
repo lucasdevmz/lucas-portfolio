@@ -495,3 +495,360 @@
     transform: none;
   }
 }
+
+/* Apresentação interactiva dos projectos */
+.projects-grid {
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.2fr) minmax(0, 0.9fr);
+  align-items: stretch;
+  transition: grid-template-columns 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.projects-grid--active-clientflow {
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.9fr) minmax(0, 0.9fr);
+}
+
+.projects-grid--active-ecomba {
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.2fr) minmax(0, 0.9fr);
+}
+
+.projects-grid--active-digitalStore {
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 0.9fr) minmax(0, 1.2fr);
+}
+
+.project-card--clientflow {
+  order: 1;
+}
+
+.project-card--ecomba {
+  order: 2;
+}
+
+.project-card--digital-store {
+  order: 3;
+}
+
+.project-card {
+  min-width: 0;
+  transform: translateY(0);
+  transition:
+    border-color 0.4s ease,
+    transform 0.4s ease,
+    box-shadow 0.4s ease,
+    opacity 0.4s ease;
+}
+
+.project-card.is-active {
+  z-index: 1;
+  border-color: var(--accent);
+  transform: translateY(-7px);
+  box-shadow: 0 18px 42px var(--shadow-color);
+}
+
+.project-card:not(.is-active) {
+  opacity: 0.88;
+}
+
+.project-card .project-image-preview {
+  height: 250px;
+  transition: height 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.project-card.is-active .project-image-preview {
+  height: 290px;
+}
+
+.project-card.is-active .project-image-preview img {
+  transform: scale(1.025);
+}
+
+.project-card .project-content {
+  padding: 24px;
+}
+
+@media (max-width: 1024px) {
+  .projects-grid,
+  .projects-grid--active-clientflow,
+  .projects-grid--active-ecomba,
+  .projects-grid--active-digitalStore {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .project-card .project-image-preview,
+  .project-card.is-active .project-image-preview {
+    height: 220px;
+  }
+
+  .project-card .project-content {
+    padding: 18px;
+  }
+
+  .project-card.is-active {
+    transform: translateY(-4px);
+  }
+}
+
+@media (max-width: 768px) {
+  .projects-grid,
+  .projects-grid--active-clientflow,
+  .projects-grid--active-ecomba,
+  .projects-grid--active-digitalStore {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .project-card {
+    order: initial;
+    opacity: 1;
+  }
+
+  .project-card.is-active {
+    transform: none;
+  }
+
+  .project-card .project-image-preview,
+  .project-card.is-active .project-image-preview {
+    height: 240px;
+  }
+
+  .project-card .project-content {
+    padding: 23px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .projects-grid,
+  .project-card,
+  .project-card .project-image-preview {
+    transition: none;
+  }
+}
+
+/* Revelação das descrições ao passar o rato */
+@media (hover: hover) and (pointer: fine) {
+  .project-card .project-description {
+    max-height: 0;
+    margin: 0;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(8px);
+    transition:
+      max-height 0.4s ease,
+      margin 0.4s ease,
+      opacity 0.3s ease,
+      transform 0.3s ease;
+  }
+
+  .project-card:hover .project-description {
+    max-height: 220px;
+    margin-bottom: 16px;
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Em dispositivos tácteis, as descrições permanecem visíveis */
+@media (hover: none), (pointer: coarse) {
+  .project-card .project-description {
+    max-height: none;
+    margin-bottom: 16px;
+    overflow: visible;
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-card .project-description {
+    transition: none;
+  }
+}
+
+/* Cartões minimalistas com conteúdo revelado no hover */
+@media (hover: hover) and (pointer: fine) {
+  .project-card .project-content > .project-category,
+  .project-card .project-content > h3,
+  .project-card .project-content > .project-description,
+  .project-card .project-content > .project-technologies {
+    max-height: 0;
+    margin-top: 0;
+    margin-bottom: 0;
+    overflow: hidden;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition:
+      max-height 0.4s ease,
+      margin 0.4s ease,
+      opacity 0.3s ease,
+      transform 0.3s ease,
+      visibility 0s linear 0.4s;
+  }
+
+  .project-card:hover .project-content > .project-category,
+  .project-card:hover .project-content > h3,
+  .project-card:hover .project-content > .project-description,
+  .project-card:hover .project-content > .project-technologies {
+    max-height: 240px;
+    margin-bottom: 14px;
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    transition-delay: 0s;
+  }
+}
+
+/* Em dispositivos sem hover, apresentar todo o conteúdo */
+@media (hover: none), (pointer: coarse) {
+  .project-card .project-content > .project-category,
+  .project-card .project-content > h3,
+  .project-card .project-content > .project-description,
+  .project-card .project-content > .project-technologies {
+    max-height: none;
+    margin-top: revert;
+    margin-bottom: revert;
+    overflow: visible;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-card .project-content > .project-category,
+  .project-card .project-content > h3,
+  .project-card .project-content > .project-description,
+  .project-card .project-content > .project-technologies {
+    transition: none;
+  }
+}
+
+/* Layout estável: apenas o cartão activo altera a sua altura */
+.projects-grid,
+.projects-grid--active-clientflow,
+.projects-grid--active-ecomba,
+.projects-grid--active-digitalStore {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, 1fr);
+  align-items: start;
+}
+
+/* Evita que os cartões inactivos acompanhem a expansão */
+.project-card {
+  align-self: start;
+  min-width: 0;
+}
+
+/* Em ecrãs médios, manter três colunas equilibradas */
+@media (max-width: 1024px) {
+  .projects-grid,
+  .projects-grid--active-clientflow,
+  .projects-grid--active-ecomba,
+  .projects-grid--active-digitalStore {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: start;
+  }
+}
+
+/* Em dispositivos móveis, apresentar uma coluna */
+@media (max-width: 768px) {
+  .projects-grid,
+  .projects-grid--active-clientflow,
+  .projects-grid--active-ecomba,
+  .projects-grid--active-digitalStore {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Dimensões uniformes e destaque apenas visual */
+.projects-grid,
+.projects-grid--active-clientflow,
+.projects-grid--active-ecomba,
+.projects-grid--active-digitalStore {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  transition: none;
+}
+
+.project-card {
+  align-self: start;
+  min-width: 0;
+  transform: none;
+}
+
+.project-card.is-active {
+  transform: none;
+  border-color: var(--accent);
+  box-shadow: 0 12px 32px var(--shadow-color);
+}
+
+.project-card .project-image-preview,
+.project-card.is-active .project-image-preview {
+  height: 250px;
+  transition: none;
+}
+
+/* A expansão acontece apenas na altura do conteúdo */
+.project-card .project-content {
+  overflow: hidden;
+}
+
+.project-card .project-content > .project-category,
+.project-card .project-content > h3,
+.project-card .project-content > .project-description,
+.project-card .project-content > .project-technologies {
+  transition:
+    max-height 0.45s ease,
+    margin 0.45s ease,
+    opacity 0.35s ease,
+    transform 0.35s ease,
+    visibility 0s linear 0.45s;
+}
+
+.project-card:hover .project-content > .project-category,
+.project-card:hover .project-content > h3,
+.project-card:hover .project-content > .project-description,
+.project-card:hover .project-content > .project-technologies {
+  transition-delay: 0s;
+}
+
+@media (max-width: 1024px) {
+  .projects-grid,
+  .projects-grid--active-clientflow,
+  .projects-grid--active-ecomba,
+  .projects-grid--active-digitalStore {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .project-card .project-image-preview,
+  .project-card.is-active .project-image-preview {
+    height: 220px;
+  }
+}
+
+@media (max-width: 768px) {
+  .projects-grid,
+  .projects-grid--active-clientflow,
+  .projects-grid--active-ecomba,
+  .projects-grid--active-digitalStore {
+    grid-template-columns: 1fr;
+  }
+
+  .project-card .project-image-preview,
+  .project-card.is-active .project-image-preview {
+    height: 240px;
+  }
+
+  .project-card .project-content {
+    overflow: visible;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-card .project-content > .project-category,
+  .project-card .project-content > h3,
+  .project-card .project-content > .project-description,
+  .project-card .project-content > .project-technologies {
+    transition: none;
+  }
+}

@@ -3,3 +3,5 @@ dist
 coverage
 .git
 package-lock.json
+*.min.js
+*.min.css
