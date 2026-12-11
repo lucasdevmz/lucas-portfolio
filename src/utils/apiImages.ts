@@ -1,5 +1,5 @@
 ﻿import ecombaStorefrontImage from '../assets/projects/ecomba/home-page-ecomba-public.png'
-import ecombaAdminImage from '../assets/projects/ecomba/ecomba-overview-admin.png'
+import ecombaAdminImage from '../assets/projects/ecomba/ecomba-overview-admin.jpg'
 import ecombaApiProductsImage from '../assets/projects/ecomba-api/get-products.png'
 import ecombaApiCategoriesImage from '../assets/projects/ecomba-api/get-categories.png'
 import ecombaApiLoginImage from '../assets/projects/ecomba-api/post-auth-login.png'
@@ -16,6 +16,15 @@ import digitalStoreCheckoutImage from '../assets/projects/digital-store/checout-
 import digitalStoreAdminImage from '../assets/projects/digital-store/general-view.png'
 import digitalStoreAdminProductsImage from '../assets/projects/digital-store/admin-product.png'
 import digitalStoreAdminOrdersImage from '../assets/projects/digital-store/order.png'
+import ecombaHomePage from '../assets/projects/ecomba/ecomba-home.png'
+import ecombaCatalogProducts from '../assets/projects/ecomba/catalogo.jpg'
+import ecombaDetailsProduct from '../assets/projects/ecomba/detalhes.jpg'
+import ecombaCartPage from '../assets/projects/ecomba/carrinha.jpg'
+import ecombaChackoutPage from '../assets/projects/ecomba/checkout.jpg'
+import ecombaOverviewPage from '../assets/projects/ecomba/ecomba-overview-admin.jpg'
+import ecombaProductGerencePage from '../assets/projects/ecomba/produtos.jpg'
+import ecombaCategoryGerencePage from '../assets/projects/ecomba/categorias.jpg'
+import ecombaPersonalizationPage from '../assets/projects/ecomba/personalizacao.jpg'
 
 type GalleryImage = {
   src: string
@@ -24,6 +33,15 @@ type GalleryImage = {
 
 export const ecombaImages: GalleryImage[] = [
   { src: ecombaStorefrontImage, titleKey: 'projects.ecomba.gallery.storefront' },
+  {src: ecombaHomePage, titleKey: 'projects.ecomba.gallery.home'},
+  { src: ecombaCatalogProducts, titleKey: 'projects.ecomba.gallery.catalog' },
+  { src: ecombaDetailsProduct, titleKey: 'projects.ecomba.gallery.detail' },
+  { src: ecombaCartPage, titleKey: 'projects.ecomba.gallery.cart' },
+  { src: ecombaChackoutPage, titleKey: 'projects.ecomba.gallery.checkout' },
+  { src: ecombaOverviewPage, titleKey: 'projects.ecomba.gallery.overview' },
+  { src: ecombaProductGerencePage, titleKey: 'projects.ecomba.gallery.products' },
+  { src: ecombaCategoryGerencePage, titleKey: 'projects.ecomba.gallery.category' },
+  { src: ecombaPersonalizationPage, titleKey: 'projects.ecomba.gallery.personalization' },
   { src: ecombaAdminImage, titleKey: 'projects.ecomba.gallery.admin' },
   { src: ecombaApiProductsImage, titleKey: 'projects.ecomba.gallery.apiProducts' },
   { src: ecombaApiCategoriesImage, titleKey: 'projects.ecomba.gallery.apiCategories' },
