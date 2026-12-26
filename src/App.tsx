@@ -1,3 +1,4 @@
+import AffiliatePackSalesPage from './templates/affiliatePackSalesPage/AffiliatePackSalesPage';
 import Header from './components/Header'
 import HeroSection from './sections/HeroSection'
 import AboutSection from './sections/AboutSection'
@@ -7,10 +8,13 @@ import ContactSection from './sections/ContactSection'
 import Footer from './components/Footer'
 
 function App() {
+  if (window.location.pathname.replace(/\/+$/, '') === '/pack-afiliados-produtores') {
+    return <AffiliatePackSalesPage />
+  }
+
   return (
     <>
       <Header />
-
       <main>
         <HeroSection />
         <AboutSection />
@@ -18,7 +22,6 @@ function App() {
         <ProjectsSection />
         <ContactSection />
       </main>
-
       <Footer />
     </>
   )
