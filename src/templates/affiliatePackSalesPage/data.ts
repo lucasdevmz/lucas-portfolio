@@ -122,7 +122,7 @@ export const affiliatePackData: AffiliatePackSalesPageData = {
   seoDescription:
     'Coloque páginas de vendas com e sem vídeo no ar em minutos. Código limpo em React + TypeScript, sem mensalidade de plataformas e compra segura na Hotmart.',
   ogImage: 'https://lucasalface.com/images/pack-afiliados-og.jpg',
-  checkoutUrl: 'https://pay.hotmart.com/D109097840B',
+  checkoutUrl: 'https://pay.hotmart.com/D109097840B?checkoutMode=10',
   whatsappNumber: '258875397902',
   pricing: {
     anchorValueUsd: '$147',

@@ -81,7 +81,7 @@ export const LinkBio: React.FC = () => {
         <header className="lb-profile">
           <div className="lb-avatar-ring">
             <div className="lb-avatar">
-              <img src={profiliImage} alt='profile image' />
+              <img src={profiliImage} alt="profile image" />
             </div>
             <span className="lb-status-dot" title="Disponível" />
           </div>
@@ -98,18 +98,26 @@ export const LinkBio: React.FC = () => {
           </p>
 
           <div className="lb-pills">
-            <span style={{
-              display: 'flex',
-              flexDirection: 'row',
-              justifyContent: 'center',
-              alignItems: 'center'}}>
-              <Zap size={24} style={{marginRight: 4}}/> Carregamento Instantâneo</span>
-            <span style={{
-              display: 'flex',
-              flexDirection: 'row',
-              justifyContent: 'center',
-              alignItems: 'center'}}>
-                 <Lock size={24} style={{marginRight: 4}}/> Compra Segura Hotmart</span>
+            <span
+              style={{
+                display: 'flex',
+                flexDirection: 'row',
+                justifyContent: 'center',
+                alignItems: 'center',
+              }}
+            >
+              <Zap size={24} style={{ marginRight: 4 }} /> Carregamento Instantâneo
+            </span>
+            <span
+              style={{
+                display: 'flex',
+                flexDirection: 'row',
+                justifyContent: 'center',
+                alignItems: 'center',
+              }}
+            >
+              <Lock size={24} style={{ marginRight: 4 }} /> Compra Segura Hotmart
+            </span>
           </div>
         </header>
 

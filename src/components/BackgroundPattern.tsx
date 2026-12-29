@@ -26,6 +26,6 @@ export const BackgroundPattern: React.FC = () => {
         </defs>
         <rect width="100%" height="100%" fill="url(#portfolio-grid-circles)" />
       </svg>
-</div>
+    </div>
   )
 }
