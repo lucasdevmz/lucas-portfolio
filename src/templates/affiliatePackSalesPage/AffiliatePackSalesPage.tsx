@@ -21,6 +21,7 @@ import { affiliatePackData } from './data'
 import './AffiliatePackSalesPage.css'
 import { WhyBuySection } from './WhyBuySection'
 import { BackgroundPattern } from '../../components/BackgroundPattern'
+import { GuaranteeSealSvg } from './GuaranteeSealSvg'
 
 export const AffiliatePackSalesPage: React.FC = () => {
   const [openFaq, setOpenFaq] = useState<number | null>(0)
@@ -566,8 +567,12 @@ export const AffiliatePackSalesPage: React.FC = () => {
       </main>
 
       <footer className="ap-footer">
-        <div className="ap-container">
-          <p>{affiliatePackData.footerNote}</p>
+        <div className="ap-container ap-footer-inner">
+          <GuaranteeSealSvg size={112} className="ap-footer-seal" />
+          <p className="ap-footer-trust">
+            Compra 100% segura • Garantia incondicional de 7 dias pela Hotmart
+          </p>
+          <p>© {new Date().getFullYear()} Lucas Manuel • Pack Conversão Pro</p>
         </div>
       </footer>
     </div>
