@@ -33,7 +33,7 @@ type GalleryImage = {
 
 export const ecombaImages: GalleryImage[] = [
   { src: ecombaStorefrontImage, titleKey: 'projects.ecomba.gallery.storefront' },
-  {src: ecombaHomePage, titleKey: 'projects.ecomba.gallery.home'},
+  { src: ecombaHomePage, titleKey: 'projects.ecomba.gallery.home' },
   { src: ecombaCatalogProducts, titleKey: 'projects.ecomba.gallery.catalog' },
   { src: ecombaDetailsProduct, titleKey: 'projects.ecomba.gallery.detail' },
   { src: ecombaCartPage, titleKey: 'projects.ecomba.gallery.cart' },

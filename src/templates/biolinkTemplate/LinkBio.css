@@ -1,0 +1,430 @@
+.lb-wrapper {
+  --bg: #080c12;
+  --alt: #0f1621;
+  --card: #131c2b;
+  --line: rgba(148, 163, 184, 0.16);
+  --ink: #f8fafc;
+  --muted: #94a3b8;
+  --accent: #10b981;
+  --accent-hover: #34d399;
+  --accent-soft: rgba(16, 185, 129, 0.14);
+
+  position: relative;
+  min-height: 100vh;
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family:
+    Inter,
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
+  overflow-x: hidden;
+  display: flex;
+  justify-content: center;
+  padding: 2.75rem 1.15rem 2.25rem;
+}
+
+.lb-wrapper *,
+.lb-wrapper *::before,
+.lb-wrapper *::after {
+  box-sizing: border-box;
+}
+/* Fundo sofisticado: Grade com um círculo dentro de cada célula */
+.lb-bg-pattern {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  mask-image: radial-gradient(circle at 50% 30%, rgba(0, 0, 0, 1) 30%, rgba(0, 0, 0, 0.2) 95%);
+  -webkit-mask-image: radial-gradient(
+    circle at 50% 30%,
+    rgba(0, 0, 0, 1) 30%,
+    rgba(0, 0, 0, 0.2) 95%
+  );
+}
+
+.lb-bg-glow {
+  position: fixed;
+  top: -140px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 560px;
+  height: 380px;
+  background: radial-gradient(circle, rgba(16, 185, 129, 0.18) 0%, transparent 70%);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.lb-container {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 480px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Perfil */
+.lb-profile {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+.lb-avatar-ring {
+  position: relative;
+  padding: 4px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent), rgba(16, 185, 129, 0.15));
+  margin-bottom: 1.1rem;
+  box-shadow: 0 10px 30px rgba(16, 185, 129, 0.18);
+}
+
+.lb-avatar {
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  background: var(--card);
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lb-status-dot {
+  position: absolute;
+  bottom: 4px;
+  right: 4px;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 3px solid var(--bg);
+}
+
+.lb-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.32rem 0.85rem;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  border: 1px solid rgba(16, 185, 129, 0.32);
+  color: #6ee7b7;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  margin-bottom: 0.75rem;
+}
+
+.lb-name {
+  margin: 0 0 0.5rem;
+  font-size: 1.55rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.lb-bio {
+  margin: 0 0 1.1rem;
+  max-width: 400px;
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+.lb-bio strong {
+  color: var(--ink);
+}
+
+.lb-pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.lb-pills span {
+  padding: 0.28rem 0.7rem;
+  border-radius: 8px;
+  background: rgba(19, 28, 43, 0.85);
+  border: 1px solid var(--line);
+  color: #cbd5e1;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+/* Lista de Links */
+.lb-links-list {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.lb-link-card {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.95rem;
+  padding: 1rem 1.1rem;
+  border-radius: 16px;
+  background: rgba(19, 28, 43, 0.92);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  text-decoration: none;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+  transition:
+    transform 0.16s ease,
+    border-color 0.16s ease,
+    background 0.16s ease,
+    box-shadow 0.16s ease;
+}
+
+.lb-link-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(16, 185, 129, 0.45);
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.35);
+}
+
+/* Botão Principal em Destaque (Mesmo verde dos botões) */
+.lb-link-featured {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #052218;
+  box-shadow: 0 10px 28px rgba(16, 185, 129, 0.24);
+}
+
+.lb-link-featured:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+.lb-link-featured .lb-link-icon {
+  background: rgba(5, 34, 24, 0.14);
+  color: #052218;
+}
+
+.lb-link-featured .lb-link-body > span {
+  color: rgba(5, 34, 24, 0.85);
+  font-weight: 500;
+}
+
+.lb-link-featured .lb-arrow {
+  color: #052218;
+}
+
+/* Card de Afiliados */
+.lb-link-affiliate {
+  border-color: rgba(16, 185, 129, 0.32);
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.12), rgba(19, 28, 43, 0.95));
+}
+
+.lb-link-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.lb-link-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.lb-link-top {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.lb-link-top strong {
+  font-size: 0.98rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.lb-link-body > span {
+  font-size: 0.83rem;
+  color: var(--muted);
+  line-height: 1.35;
+}
+
+.lb-badge {
+  padding: 0.16rem 0.5rem;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: #6ee7b7;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+}
+
+.lb-badge-dark {
+  background: #052218;
+  color: #6ee7b7;
+}
+
+.lb-arrow {
+  color: var(--muted);
+  flex-shrink: 0;
+  transition: transform 0.16s ease;
+}
+
+.lb-link-card:hover .lb-arrow {
+  transform: translate(2px, -2px);
+}
+
+/* Rodapé */
+.lb-footer {
+  margin-top: 2.25rem;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.lb-footer-trust {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: #6ee7b7;
+  margin-bottom: 0.45rem;
+  font-weight: 600;
+}
+
+.lb-footer p {
+  margin: 0;
+}
+
+/* Modal de Recrutamento de Afiliados */
+.lb-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: rgba(4, 7, 11, 0.82);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+}
+
+.lb-modal {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  background: var(--card);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  border-radius: 20px;
+  padding: 1.85rem 1.5rem;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+}
+
+.lb-modal-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--alt);
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.lb-modal h2 {
+  margin: 0.25rem 0 0.6rem;
+  font-size: 1.35rem;
+  line-height: 1.25;
+}
+
+.lb-modal-desc {
+  margin: 0 0 1.25rem;
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.lb-modal-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.lb-modal-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  font-size: 0.9rem;
+  color: #cbd5e1;
+}
+
+.lb-modal-list svg {
+  color: var(--accent);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.lb-modal-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.lb-btn-primary,
+.lb-btn-secondary {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.9rem 1.2rem;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 0.92rem;
+  text-decoration: none;
+  transition:
+    transform 0.15s ease,
+    background 0.15s ease;
+}
+
+.lb-btn-primary {
+  background: var(--accent);
+  color: #052218;
+}
+
+.lb-btn-primary:hover {
+  background: var(--accent-hover);
+  transform: translateY(-1px);
+}
+
+.lb-btn-secondary {
+  background: var(--alt);
+  border: 1px solid var(--line);
+  color: var(--ink);
+}

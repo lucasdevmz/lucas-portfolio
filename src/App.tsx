@@ -1,4 +1,6 @@
-import AffiliatePackSalesPage from './templates/affiliatePackSalesPage/AffiliatePackSalesPage';
+import AffiliatePackSalesPage from './templates/affiliatePackSalesPage/AffiliatePackSalesPage'
+import LinkBio from './templates/biolinkTemplate/LinkBio'
+import { BackgroundPattern } from './components/BackgroundPattern'
 import Header from './components/Header'
 import HeroSection from './sections/HeroSection'
 import AboutSection from './sections/AboutSection'
@@ -10,10 +12,13 @@ import Footer from './components/Footer'
 function App() {
   if (window.location.pathname.replace(/\/+$/, '') === '/pack-afiliados-produtores') {
     return <AffiliatePackSalesPage />
+  } else if (window.location.pathname.replace(/\/+$/, '') === '/link-bio') {
+    return <LinkBio />
   }
 
   return (
     <>
+      <BackgroundPattern />
       <Header />
       <main>
         <HeroSection />

@@ -43,19 +43,50 @@ function EcombaSalesPage() {
 
   useEffect(() => {
     const metadata = [
-      { selector: 'meta[name="description"]', attribute: 'content', value: language === 'pt'
-        ? 'Conheça a Ecomba: plataforma full-stack de e-commerce com loja pública, painel administrativo, API REST, documentação e código-fonte disponível para aquisição.'
-        : 'Explore Ecomba, a full-stack e-commerce platform with public storefront, admin dashboard, REST API, documentation and source code available for acquisition.' },
-      { selector: 'link[rel="canonical"]', attribute: 'href', value: 'https://www.lucasalface.com/ecomba' },
-      { selector: 'meta[property="og:title"]', attribute: 'content', value: 'Ecomba — Full-Stack E-commerce Platform' },
-      { selector: 'meta[property="og:description"]', attribute: 'content', value: language === 'pt'
-        ? 'Plataforma de e-commerce com loja pública, painel administrativo e API REST. Código-fonte disponível para aquisição.'
-        : 'E-commerce platform with public storefront, admin dashboard and REST API. Source code available for acquisition.' },
-      { selector: 'meta[property="og:url"]', attribute: 'content', value: 'https://www.lucasalface.com/ecomba' },
-      { selector: 'meta[name="twitter:title"]', attribute: 'content', value: 'Ecomba — Full-Stack E-commerce Platform' },
-      { selector: 'meta[name="twitter:description"]', attribute: 'content', value: language === 'pt'
-        ? 'Código-fonte de uma plataforma full-stack de e-commerce disponível para aquisição.'
-        : 'Full-stack e-commerce platform source code available for acquisition.' },
+      {
+        selector: 'meta[name="description"]',
+        attribute: 'content',
+        value:
+          language === 'pt'
+            ? 'Conheça a Ecomba: plataforma full-stack de e-commerce com loja pública, painel administrativo, API REST, documentação e código-fonte disponível para aquisição.'
+            : 'Explore Ecomba, a full-stack e-commerce platform with public storefront, admin dashboard, REST API, documentation and source code available for acquisition.',
+      },
+      {
+        selector: 'link[rel="canonical"]',
+        attribute: 'href',
+        value: 'https://www.lucasalface.com/ecomba',
+      },
+      {
+        selector: 'meta[property="og:title"]',
+        attribute: 'content',
+        value: 'Ecomba — Full-Stack E-commerce Platform',
+      },
+      {
+        selector: 'meta[property="og:description"]',
+        attribute: 'content',
+        value:
+          language === 'pt'
+            ? 'Plataforma de e-commerce com loja pública, painel administrativo e API REST. Código-fonte disponível para aquisição.'
+            : 'E-commerce platform with public storefront, admin dashboard and REST API. Source code available for acquisition.',
+      },
+      {
+        selector: 'meta[property="og:url"]',
+        attribute: 'content',
+        value: 'https://www.lucasalface.com/ecomba',
+      },
+      {
+        selector: 'meta[name="twitter:title"]',
+        attribute: 'content',
+        value: 'Ecomba — Full-Stack E-commerce Platform',
+      },
+      {
+        selector: 'meta[name="twitter:description"]',
+        attribute: 'content',
+        value:
+          language === 'pt'
+            ? 'Código-fonte de uma plataforma full-stack de e-commerce disponível para aquisição.'
+            : 'Full-stack e-commerce platform source code available for acquisition.',
+      },
     ]
 
     const previousValues = metadata.map(({ selector, attribute, value }) => {
@@ -89,7 +120,9 @@ function EcombaSalesPage() {
       <header className="es-header">
         <a className="es-brand" href="/ecomba" aria-label="Ecomba">
           <span className="es-brand-mark">E</span>
-          <span>ECOMBA<span className="es-brand-dot">.</span></span>
+          <span>
+            ECOMBA<span className="es-brand-dot">.</span>
+          </span>
         </a>
 
         <nav className={menuOpen ? 'es-nav is-open' : 'es-nav'}>
@@ -110,7 +143,9 @@ function EcombaSalesPage() {
             <Globe2 size={15} />
             {language.toUpperCase()}
           </button>
-          <a className="es-header-cta" href={emailLink}>{content.contact}</a>
+          <a className="es-header-cta" href={emailLink}>
+            {content.contact}
+          </a>
           <button
             className="es-menu-toggle"
             type="button"
@@ -132,20 +167,35 @@ function EcombaSalesPage() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7 }}
             >
-              <span className="es-eyebrow"><span />{content.eyebrow}</span>
+              <span className="es-eyebrow">
+                <span />
+                {content.eyebrow}
+              </span>
               <h1>{content.headline}</h1>
               <p className="es-hero-description">{content.intro}</p>
               <div className="es-hero-actions">
                 <a className="es-button es-button-primary" href="#platform-details">
-                  {content.explore}<ArrowDown size={17} />
+                  {content.explore}
+                  <ArrowDown size={17} />
                 </a>
                 <a className="es-button es-button-outline" href={emailLink}>
-                  {content.contact}<ArrowRight size={17} />
+                  {content.contact}
+                  <ArrowRight size={17} />
                 </a>
               </div>
-              <div className="es-status"><span />{content.status}</div>
-              <a className="es-demo-link" href="https://ecomba.vercel.app/" target="_blank" rel="noreferrer">
-                <Globe2 size={16} />{content.demoLabel}<ArrowRight size={15} />
+              <div className="es-status">
+                <span />
+                {content.status}
+              </div>
+              <a
+                className="es-demo-link"
+                href="https://ecomba.vercel.app/"
+                target="_blank"
+                rel="noreferrer"
+              >
+                <Globe2 size={16} />
+                {content.demoLabel}
+                <ArrowRight size={15} />
               </a>
               <p className="es-demo-notice">{content.demoNotice}</p>
             </motion.div>
@@ -158,15 +208,24 @@ function EcombaSalesPage() {
             >
               <div className="es-visual-frame">
                 <div className="es-visual-topbar">
-                  <div className="es-window-dots"><i /><i /><i /></div>
+                  <div className="es-window-dots">
+                    <i />
+                    <i />
+                    <i />
+                  </div>
                   <span>ecomba.vercel.app</span>
                   <span className="es-lock">●</span>
                 </div>
                 <img src={ecombaImages[0].src} alt="Ecomba public storefront preview" />
               </div>
               <div className="es-floating-card">
-                <span className="es-floating-icon"><Code2 size={19} /></span>
-                <span><strong>Full-stack</strong><small>Storefront · Admin · API</small></span>
+                <span className="es-floating-icon">
+                  <Code2 size={19} />
+                </span>
+                <span>
+                  <strong>Full-stack</strong>
+                  <small>Storefront · Admin · API</small>
+                </span>
               </div>
               <div className="es-visual-orbit" />
             </motion.div>
@@ -186,12 +245,20 @@ function EcombaSalesPage() {
             </div>
             <div className="es-platform-grid">
               {[
-                { icon: ShoppingBag, title: content.storefront, text: content.storefrontText, number: '01' },
+                {
+                  icon: ShoppingBag,
+                  title: content.storefront,
+                  text: content.storefrontText,
+                  number: '01',
+                },
                 { icon: Layers3, title: content.admin, text: content.adminText, number: '02' },
                 { icon: Database, title: content.api, text: content.apiText, number: '03' },
               ].map((item) => (
                 <article className="es-platform-card" key={item.number}>
-                  <div className="es-card-top"><span>{item.number}</span><item.icon size={23} /></div>
+                  <div className="es-card-top">
+                    <span>{item.number}</span>
+                    <item.icon size={23} />
+                  </div>
                   <h3>{item.title}</h3>
                   <p>{item.text}</p>
                   <div className="es-card-line" />
@@ -213,8 +280,13 @@ function EcombaSalesPage() {
                 const Icon = featureIcons[index]
                 return (
                   <article className="es-feature" key={title}>
-                    <span className="es-feature-icon"><Icon size={20} /></span>
-                    <div><h3>{title}</h3><p>{description}</p></div>
+                    <span className="es-feature-icon">
+                      <Icon size={20} />
+                    </span>
+                    <div>
+                      <h3>{title}</h3>
+                      <p>{description}</p>
+                    </div>
                   </article>
                 )
               })}
@@ -244,15 +316,23 @@ function EcombaSalesPage() {
         <section className="es-gallery es-section">
           <div className="es-container">
             <div className="es-section-heading">
-              <span className="es-kicker">{language === 'pt' ? '04 / DEMONSTRAÇÃO' : '04 / PRODUCT PREVIEW'}</span>
+              <span className="es-kicker">
+                {language === 'pt' ? '04 / DEMONSTRAÇÃO' : '04 / PRODUCT PREVIEW'}
+              </span>
               <h2>{content.gallery}</h2>
               <p>{content.galleryText}</p>
             </div>
             <div className="es-gallery-grid">
               {ecombaImages.slice(0, 10).map((image, index) => (
-                <figure className={`es-gallery-item es-gallery-item-${index + 1}`} key={`${image.titleKey}-${index}`}>
+                <figure
+                  className={`es-gallery-item es-gallery-item-${index + 1}`}
+                  key={`${image.titleKey}-${index}`}
+                >
                   <img src={image.src} alt={content.galleryLabels[index]} loading="lazy" />
-                  <figcaption><span>{String(index + 1).padStart(2, '0')}</span>{content.galleryLabels[index]}</figcaption>
+                  <figcaption>
+                    <span>{String(index + 1).padStart(2, '0')}</span>
+                    {content.galleryLabels[index]}
+                  </figcaption>
                 </figure>
               ))}
             </div>
@@ -268,34 +348,60 @@ function EcombaSalesPage() {
             </div>
             <div className="es-install-grid">
               <article className="es-install-card">
-                <span className="es-install-icon"><Server size={22} /></span>
+                <span className="es-install-icon">
+                  <Server size={22} />
+                </span>
                 <span className="es-install-subtitle">{content.dockerSubtitle}</span>
                 <h3>{content.dockerTitle}</h3>
                 <p>{content.dockerText}</p>
-                <ul>{content.dockerSteps.map((step) => <li key={step}><Check size={15} />{step}</li>)}</ul>
+                <ul>
+                  {content.dockerSteps.map((step) => (
+                    <li key={step}>
+                      <Check size={15} />
+                      {step}
+                    </li>
+                  ))}
+                </ul>
               </article>
               <article className="es-install-card">
-                <span className="es-install-icon"><Code2 size={22} /></span>
+                <span className="es-install-icon">
+                  <Code2 size={22} />
+                </span>
                 <span className="es-install-subtitle">{content.manualSubtitle}</span>
                 <h3>{content.manualTitle}</h3>
                 <p>{content.manualText}</p>
-                <ul>{content.manualSteps.map((step) => <li key={step}><Check size={15} />{step}</li>)}</ul>
+                <ul>
+                  {content.manualSteps.map((step) => (
+                    <li key={step}>
+                      <Check size={15} />
+                      {step}
+                    </li>
+                  ))}
+                </ul>
               </article>
             </div>
-            <p className="es-install-note"><ShieldCheck size={18} />{content.installNote}</p>
+            <p className="es-install-note">
+              <ShieldCheck size={18} />
+              {content.installNote}
+            </p>
           </div>
         </section>
 
         <section className="es-acquisition es-section" id="acquisition">
           <div className="es-container">
             <div className="es-section-heading">
-              <span className="es-kicker">{language === 'pt' ? '06 / AQUISIÇÃO' : '06 / ACQUISITION'}</span>
+              <span className="es-kicker">
+                {language === 'pt' ? '06 / AQUISIÇÃO' : '06 / ACQUISITION'}
+              </span>
               <h2>{content.included}</h2>
             </div>
             <div className="es-acquisition-grid">
               <ul className="es-deliverables">
                 {content.deliverables.map((item) => (
-                  <li key={item}><Check size={17} />{item}</li>
+                  <li key={item}>
+                    <Check size={17} />
+                    {item}
+                  </li>
                 ))}
               </ul>
               <div className="es-acquisition-options">
@@ -305,9 +411,20 @@ function EcombaSalesPage() {
                   <strong className="es-price">{content.licensePrice}</strong>
                   <span className="es-negotiable">{content.negotiable}</span>
                   <p>{content.licenseText}</p>
-                  <ul>{content.licensePoints.map((item) => <li key={item}><Check size={15} />{item}</li>)}</ul>
-                  <a className="es-button es-button-primary" href={`${emailLink}&body=${encodeURIComponent('Tenho interesse na licença de utilização da Ecomba. Gostaria de receber mais informações.')}`}>
-                    {content.licenseCta}<ArrowRight size={17} />
+                  <ul>
+                    {content.licensePoints.map((item) => (
+                      <li key={item}>
+                        <Check size={15} />
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                  <a
+                    className="es-button es-button-primary"
+                    href={`${emailLink}&body=${encodeURIComponent('Tenho interesse na licença de utilização da Ecomba. Gostaria de receber mais informações.')}`}
+                  >
+                    {content.licenseCta}
+                    <ArrowRight size={17} />
                   </a>
                 </article>
                 <article className="es-price-card es-exclusive-card">
@@ -315,9 +432,20 @@ function EcombaSalesPage() {
                   <h3>{content.exclusiveTitle}</h3>
                   <strong className="es-price es-exclusive-price">{content.exclusivePrice}</strong>
                   <p>{content.exclusiveText}</p>
-                  <ul>{content.exclusivePoints.map((item) => <li key={item}><Check size={15} />{item}</li>)}</ul>
-                  <a className="es-button es-button-outline" href={`${emailLink}&body=${encodeURIComponent('Tenho interesse em discutir a aquisição exclusiva da Ecomba.')}`}>
-                    {content.exclusiveCta}<ArrowRight size={17} />
+                  <ul>
+                    {content.exclusivePoints.map((item) => (
+                      <li key={item}>
+                        <Check size={15} />
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                  <a
+                    className="es-button es-button-outline"
+                    href={`${emailLink}&body=${encodeURIComponent('Tenho interesse em discutir a aquisição exclusiva da Ecomba.')}`}
+                  >
+                    {content.exclusiveCta}
+                    <ArrowRight size={17} />
                   </a>
                 </article>
               </div>
@@ -328,13 +456,18 @@ function EcombaSalesPage() {
         <section className="es-delivery es-section">
           <div className="es-container es-delivery-inner">
             <div className="es-section-heading">
-              <span className="es-kicker">{language === 'pt' ? '07 / ENTREGA' : '07 / HANDOVER'}</span>
+              <span className="es-kicker">
+                {language === 'pt' ? '07 / ENTREGA' : '07 / HANDOVER'}
+              </span>
               <h2>{content.deliveryTitle}</h2>
               <p>{content.deliveryText}</p>
             </div>
             <ul className="es-delivery-list">
               {content.deliveryItems.map((item) => (
-                <li key={item}><Check size={17} />{item}</li>
+                <li key={item}>
+                  <Check size={17} />
+                  {item}
+                </li>
               ))}
             </ul>
           </div>
@@ -348,7 +481,11 @@ function EcombaSalesPage() {
                 <p>{content.conditionsText}</p>
               </div>
             </div>
-            <ul>{content.caveats.map((item) => <li key={item}>{item}</li>)}</ul>
+            <ul>
+              {content.caveats.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
           </div>
         </section>
 
@@ -359,7 +496,9 @@ function EcombaSalesPage() {
             <h2>{content.contactTitle}</h2>
             <p>{content.contactText}</p>
             <a className="es-button es-button-primary" href={emailLink}>
-              <Mail size={18} />{content.email}<ArrowRight size={17} />
+              <Mail size={18} />
+              {content.email}
+              <ArrowRight size={17} />
             </a>
             <span className="es-contact-email">{emailAddress}</span>
           </div>
@@ -368,9 +507,19 @@ function EcombaSalesPage() {
 
       <footer className="es-footer">
         <div className="es-container es-footer-inner">
-          <a className="es-brand" href="/ecomba"><span className="es-brand-mark">E</span><span>ECOMBA<span className="es-brand-dot">.</span></span></a>
-          <span>{content.footer} · © {new Date().getFullYear()} Lucas Manuel Alface</span>
-          <a href="/">{content.back}<ArrowRight size={14} /></a>
+          <a className="es-brand" href="/ecomba">
+            <span className="es-brand-mark">E</span>
+            <span>
+              ECOMBA<span className="es-brand-dot">.</span>
+            </span>
+          </a>
+          <span>
+            {content.footer} · © {new Date().getFullYear()} Lucas Manuel Alface
+          </span>
+          <a href="/">
+            {content.back}
+            <ArrowRight size={14} />
+          </a>
         </div>
       </footer>
     </div>

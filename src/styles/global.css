@@ -175,3 +175,52 @@ section {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Fundo Global com SVG (integrado ao ThemeProvider) */
+#root {
+  position: relative;
+  min-height: 100vh;
+}
+
+#root > header,
+#root > main,
+#root > footer {
+  position: relative;
+  z-index: 1;
+}
+
+.pf-bg-root {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.pf-bg-svg {
+  width: 100vw;
+  height: 100vh;
+  display: block;
+  mask-image: radial-gradient(ellipse at 50% 30%, rgba(0, 0, 0, 0.85) 20%, rgba(0, 0, 0, 0.15) 95%);
+  -webkit-mask-image: radial-gradient(
+    ellipse at 50% 30%,
+    rgba(0, 0, 0, 0.85) 20%,
+    rgba(0, 0, 0, 0.15) 95%
+  );
+}
+
+.pf-bg-glow {
+  position: absolute;
+  top: -180px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 780px;
+  height: 440px;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--accent) 14%, transparent) 0%,
+    transparent 70%
+  );
+}

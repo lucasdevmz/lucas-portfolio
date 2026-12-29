@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react'
 import {
   AlertCircle,
   ArrowRight,
@@ -16,59 +16,53 @@ import {
   UserX,
   Wrench,
   XCircle,
-} from 'lucide-react';
-import { affiliatePackData } from './data';
-import './AffiliatePackSalesPage.css';
+} from 'lucide-react'
+import { affiliatePackData } from './data'
+import './AffiliatePackSalesPage.css'
 
 export const AffiliatePackSalesPage: React.FC = () => {
-  const [openFaq, setOpenFaq] = useState<number | null>(0);
-  const [imgErrors, setImgErrors] = useState<Record<string, boolean>>({});
+  const [openFaq, setOpenFaq] = useState<number | null>(0)
+  const [imgErrors, setImgErrors] = useState<Record<string, boolean>>({})
 
   const markImgError = (key: string) => {
-    setImgErrors((prev) => ({ ...prev, [key]: true }));
-  };
+    setImgErrors((prev) => ({ ...prev, [key]: true }))
+  }
 
   const whatsappUrl = `https://wa.me/${affiliatePackData.whatsappNumber}?text=${encodeURIComponent(
-    `Olá! Vi o *${affiliatePackData.brandName}* (${affiliatePackData.canonicalUrl}) e quero tirar uma dúvida antes do checkout da Hotmart.`
-  )}`;
+    `Olá! Vi o *${affiliatePackData.brandName}* (${affiliatePackData.canonicalUrl}) e quero tirar uma dúvida antes do checkout da Hotmart.`,
+  )}`
 
   useEffect(() => {
-    document.title = affiliatePackData.seoTitle;
+    document.title = affiliatePackData.seoTitle
 
-    const upsertMeta = (
-      attr: 'name' | 'property',
-      key: string,
-      content: string
-    ) => {
-      let el = document.querySelector(`meta[${attr}="${key}"]`);
+    const upsertMeta = (attr: 'name' | 'property', key: string, content: string) => {
+      let el = document.querySelector(`meta[${attr}="${key}"]`)
       if (!el) {
-        el = document.createElement('meta');
-        el.setAttribute(attr, key);
-        document.head.appendChild(el);
+        el = document.createElement('meta')
+        el.setAttribute(attr, key)
+        document.head.appendChild(el)
       }
-      el.setAttribute('content', content);
-    };
+      el.setAttribute('content', content)
+    }
 
-    upsertMeta('name', 'description', affiliatePackData.seoDescription);
-    upsertMeta('property', 'og:title', affiliatePackData.seoTitle);
-    upsertMeta('property', 'og:description', affiliatePackData.seoDescription);
-    upsertMeta('property', 'og:url', affiliatePackData.canonicalUrl);
-    upsertMeta('property', 'og:type', 'website');
+    upsertMeta('name', 'description', affiliatePackData.seoDescription)
+    upsertMeta('property', 'og:title', affiliatePackData.seoTitle)
+    upsertMeta('property', 'og:description', affiliatePackData.seoDescription)
+    upsertMeta('property', 'og:url', affiliatePackData.canonicalUrl)
+    upsertMeta('property', 'og:type', 'website')
 
     if (affiliatePackData.ogImage) {
-      upsertMeta('property', 'og:image', affiliatePackData.ogImage);
+      upsertMeta('property', 'og:image', affiliatePackData.ogImage)
     }
 
-    let canonical = document.querySelector(
-      'link[rel="canonical"]'
-    ) as HTMLLinkElement | null;
+    let canonical = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null
     if (!canonical) {
-      canonical = document.createElement('link');
-      canonical.rel = 'canonical';
-      document.head.appendChild(canonical);
+      canonical = document.createElement('link')
+      canonical.rel = 'canonical'
+      document.head.appendChild(canonical)
     }
-    canonical.href = affiliatePackData.canonicalUrl;
-  }, []);
+    canonical.href = affiliatePackData.canonicalUrl
+  }, [])
 
   return (
     <div className="ap-wrapper">
@@ -97,9 +91,7 @@ export const AffiliatePackSalesPage: React.FC = () => {
 
             <h1 className="ap-title">
               {affiliatePackData.hero.title}{' '}
-              <span className="ap-highlight">
-                {affiliatePackData.hero.highlight}
-              </span>
+              <span className="ap-highlight">{affiliatePackData.hero.highlight}</span>
             </h1>
 
             <p className="ap-subtitle">{affiliatePackData.hero.subtitle}</p>
@@ -142,11 +134,9 @@ export const AffiliatePackSalesPage: React.FC = () => {
             </div>
 
             <div className="ap-welcome-body">
-              {affiliatePackData.welcomeStory.paragraphs.map(
-                (paragraph, idx) => (
-                  <p key={idx}>{paragraph}</p>
-                )
-              )}
+              {affiliatePackData.welcomeStory.paragraphs.map((paragraph, idx) => (
+                <p key={idx}>{paragraph}</p>
+              ))}
               <blockquote className="ap-welcome-quote">
                 {affiliatePackData.welcomeStory.highlightQuote}
               </blockquote>
@@ -178,14 +168,10 @@ export const AffiliatePackSalesPage: React.FC = () => {
               ) : (
                 <div className="ap-showcase-fallback">
                   <MonitorSmartphone size={40} className="ap-accent-icon" />
-                  <strong>
-                    Preview Visual: 4 Templates Responsivos (Desktop + Mobile)
-                  </strong>
+                  <strong>Preview Visual: 4 Templates Responsivos (Desktop + Mobile)</strong>
                   <span>
                     Adicione sua imagem em{' '}
-                    <code>
-                      public{affiliatePackData.productPreview.mainMockupUrl}
-                    </code>
+                    <code>public{affiliatePackData.productPreview.mainMockupUrl}</code>
                   </span>
                 </div>
               )}
@@ -222,9 +208,7 @@ export const AffiliatePackSalesPage: React.FC = () => {
           <div className="ap-container">
             <div className="ap-section-head ap-section-head-centered">
               <h2>Este produto é para você?</h2>
-              <p>
-                Veja rapidamente se este pacote faz sentido para o seu negócio.
-              </p>
+              <p>Veja rapidamente se este pacote faz sentido para o seu negócio.</p>
             </div>
 
             <div className="ap-audience-grid">
@@ -269,10 +253,7 @@ export const AffiliatePackSalesPage: React.FC = () => {
                 <Layers size={22} className="ap-accent-icon" />
                 <span>O que vai encontrar neste produto?</span>
               </h2>
-              <p>
-                As duas estruturas essenciais para anunciar e vender como
-                afiliado ou produtor.
-              </p>
+              <p>As duas estruturas essenciais para anunciar e vender como afiliado ou produtor.</p>
             </div>
 
             <div className="ap-grid-2">
@@ -302,8 +283,8 @@ export const AffiliatePackSalesPage: React.FC = () => {
               </span>
               <h2>Também você terá Bónus!</h2>
               <p>
-                Não são brindes descartáveis: cada bónus tem valor avulso em USD
-                e entra embutido na oferta.
+                Não são brindes descartáveis: cada bónus tem valor avulso em USD e entra embutido na
+                oferta.
               </p>
             </div>
 
@@ -351,8 +332,7 @@ export const AffiliatePackSalesPage: React.FC = () => {
         <section className="ap-section ap-section-alt">
           <div className="ap-container ap-author-section">
             <div className="ap-author-image-wrap">
-              {affiliatePackData.author.avatarUrl &&
-              !imgErrors['author-avatar'] ? (
+              {affiliatePackData.author.avatarUrl && !imgErrors['author-avatar'] ? (
                 <img
                   src={affiliatePackData.author.avatarUrl}
                   alt={affiliatePackData.author.name}
@@ -408,9 +388,7 @@ export const AffiliatePackSalesPage: React.FC = () => {
                 <article key={srv.id} className="ap-service-card">
                   <div className="ap-service-card-heading">
                     <h3>{srv.name}</h3>
-                    {srv.badge && (
-                      <span className="ap-service-badge">{srv.badge}</span>
-                    )}
+                    {srv.badge && <span className="ap-service-badge">{srv.badge}</span>}
                   </div>
                   <p>{srv.summary}</p>
                   <span className="ap-service-note">{srv.checkoutNote}</span>
@@ -425,9 +403,7 @@ export const AffiliatePackSalesPage: React.FC = () => {
                   {affiliatePackData.platformName}
                 </span>
                 <h2>Acesso Completo ao Pack</h2>
-                <p className="ap-pricing-billing">
-                  {affiliatePackData.pricing.billingLabel}
-                </p>
+                <p className="ap-pricing-billing">{affiliatePackData.pricing.billingLabel}</p>
 
                 <div className="ap-price-anchor">
                   <span>De</span>
@@ -439,9 +415,7 @@ export const AffiliatePackSalesPage: React.FC = () => {
                   <span>USD</span>
                 </div>
 
-                <p className="ap-value-note">
-                  {affiliatePackData.pricing.valueBreakdownNote}
-                </p>
+                <p className="ap-value-note">{affiliatePackData.pricing.valueBreakdownNote}</p>
 
                 <a
                   href={affiliatePackData.checkoutUrl}
@@ -472,9 +446,7 @@ export const AffiliatePackSalesPage: React.FC = () => {
                 <div className="ap-guarantee-icon">
                   <ShieldCheck size={34} />
                 </div>
-                <span className="ap-pill-badge">
-                  {affiliatePackData.guarantee.badge}
-                </span>
+                <span className="ap-pill-badge">{affiliatePackData.guarantee.badge}</span>
                 <h2>{affiliatePackData.guarantee.title}</h2>
                 <p>{affiliatePackData.guarantee.description}</p>
                 <div className="ap-guarantee-seal">
@@ -491,9 +463,7 @@ export const AffiliatePackSalesPage: React.FC = () => {
           <div className="ap-container">
             <div className="ap-section-head ap-section-head-centered">
               <h2>O que é / O que não é</h2>
-              <p>
-                Limites exatos da entrega para alinhar expectativas técnicas.
-              </p>
+              <p>Limites exatos da entrega para alinhar expectativas técnicas.</p>
             </div>
 
             <div className="ap-clarity-grid">
@@ -539,20 +509,15 @@ export const AffiliatePackSalesPage: React.FC = () => {
                 Ainda tem dúvidas?
               </span>
               <h2>Perguntas Frequentes</h2>
-              <p>
-                Respostas diretas sobre checkout, bónus e personalização.
-              </p>
+              <p>Respostas diretas sobre checkout, bónus e personalização.</p>
             </div>
 
             <div className="ap-faq-list">
               {affiliatePackData.faq.map((item, idx) => {
-                const isOpen = openFaq === idx;
+                const isOpen = openFaq === idx
 
                 return (
-                  <div
-                    key={idx}
-                    className={`ap-faq-item ${isOpen ? 'is-open' : ''}`}
-                  >
+                  <div key={idx} className={`ap-faq-item ${isOpen ? 'is-open' : ''}`}>
                     <button
                       type="button"
                       className="ap-faq-question"
@@ -560,10 +525,7 @@ export const AffiliatePackSalesPage: React.FC = () => {
                       onClick={() => setOpenFaq(isOpen ? null : idx)}
                     >
                       <span>{item.question}</span>
-                      <ChevronDown
-                        size={18}
-                        className={isOpen ? 'is-rotated' : ''}
-                      />
+                      <ChevronDown size={18} className={isOpen ? 'is-rotated' : ''} />
                     </button>
 
                     {isOpen && (
@@ -572,7 +534,7 @@ export const AffiliatePackSalesPage: React.FC = () => {
                       </div>
                     )}
                   </div>
-                );
+                )
               })}
             </div>
           </div>
@@ -602,8 +564,7 @@ export const AffiliatePackSalesPage: React.FC = () => {
         </div>
       </footer>
     </div>
-  );
-};
+  )
+}
 
-export default AffiliatePackSalesPage;
-
+export default AffiliatePackSalesPage

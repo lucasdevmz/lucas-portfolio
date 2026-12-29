@@ -1,117 +1,117 @@
 export interface IncludedAsset {
-  id: string;
-  tag: string;
-  title: string;
-  description: string;
-  standaloneValueUsd?: string;
-  previewImage?: string;
-  previewAlt?: string;
+  id: string
+  tag: string
+  title: string
+  description: string
+  standaloneValueUsd?: string
+  previewImage?: string
+  previewAlt?: string
 }
 
 export interface ServiceOptionPreview {
-  id: string;
-  name: string;
-  badge?: string;
-  summary: string;
-  checkoutNote: string;
+  id: string
+  name: string
+  badge?: string
+  summary: string
+  checkoutNote: string
 }
 
 export interface AudienceSectionData {
-  forWhoTitle: string;
-  forWhoItems: string[];
-  notForWhoTitle: string;
-  notForWhoItems: string[];
+  forWhoTitle: string
+  forWhoItems: string[]
+  notForWhoTitle: string
+  notForWhoItems: string[]
 }
 
 export interface FaqItem {
-  question: string;
-  answer: string;
+  question: string
+  answer: string
 }
 
 export interface WelcomeSectionData {
-  badge: string;
-  title: string;
-  paragraphs: string[];
-  highlightQuote: string;
+  badge: string
+  title: string
+  paragraphs: string[]
+  highlightQuote: string
 }
 
 export interface ProductVisualPreviewData {
-  badge: string;
-  title: string;
-  subtitle: string;
-  mainMockupUrl: string;
-  mainMockupAlt: string;
+  badge: string
+  title: string
+  subtitle: string
+  mainMockupUrl: string
+  mainMockupAlt: string
   captions: {
-    label: string;
-    detail: string;
-  }[];
-  midPageCta: string;
+    label: string
+    detail: string
+  }[]
+  midPageCta: string
 }
 
 export interface AuthorSectionData {
-  badge: string;
-  name: string;
-  role: string;
-  avatarUrl?: string;
-  bio: string[];
-  credentials: string[];
+  badge: string
+  name: string
+  role: string
+  avatarUrl?: string
+  bio: string[]
+  credentials: string[]
 }
 
 export interface GuaranteeSectionData {
-  badge: string;
-  days: number;
-  title: string;
-  description: string;
-  platformSeal: string;
+  badge: string
+  days: number
+  title: string
+  description: string
+  platformSeal: string
 }
 
 export interface AffiliatePackSalesPageData {
-  brandName: string;
-  platformName: string;
-  canonicalUrl: string;
-  seoTitle: string;
-  seoDescription: string;
-  ogImage?: string;
-  checkoutUrl: string;
-  whatsappNumber: string;
+  brandName: string
+  platformName: string
+  canonicalUrl: string
+  seoTitle: string
+  seoDescription: string
+  ogImage?: string
+  checkoutUrl: string
+  whatsappNumber: string
   pricing: {
-    anchorValueUsd: string;
-    currentPriceUsd: string;
-    billingLabel: string;
-    valueBreakdownNote: string;
-    checkoutSelectionNote: string;
-    primaryCheckoutCta: string;
-  };
+    anchorValueUsd: string
+    currentPriceUsd: string
+    billingLabel: string
+    valueBreakdownNote: string
+    checkoutSelectionNote: string
+    primaryCheckoutCta: string
+  }
   hero: {
-    eyebrow: string;
-    title: string;
-    highlight: string;
-    subtitle: string;
-    primaryCta: string;
-    secondaryCta: string;
-  };
-  trustStrip: string[];
-  welcomeStory: WelcomeSectionData;
-  productPreview: ProductVisualPreviewData;
-  audience: AudienceSectionData;
-  mainDeliverables: IncludedAsset[];
-  bonuses: IncludedAsset[];
-  author: AuthorSectionData;
-  guarantee: GuaranteeSectionData;
-  serviceOptions: ServiceOptionPreview[];
+    eyebrow: string
+    title: string
+    highlight: string
+    subtitle: string
+    primaryCta: string
+    secondaryCta: string
+  }
+  trustStrip: string[]
+  welcomeStory: WelcomeSectionData
+  productPreview: ProductVisualPreviewData
+  audience: AudienceSectionData
+  mainDeliverables: IncludedAsset[]
+  bonuses: IncludedAsset[]
+  author: AuthorSectionData
+  guarantee: GuaranteeSectionData
+  serviceOptions: ServiceOptionPreview[]
   clarity: {
-    isTitle: string;
-    isItems: string[];
-    isNotTitle: string;
-    isNotItems: string[];
-  };
-  faq: FaqItem[];
+    isTitle: string
+    isItems: string[]
+    isNotTitle: string
+    isNotItems: string[]
+  }
+  faq: FaqItem[]
   closingCta: {
-    title: string;
-    subtitle: string;
-    buttonText: string;
-  };
-  footerNote: string;
+    title: string
+    subtitle: string
+    buttonText: string
+  }
+  footerNote: string
 }
 
 export const affiliatePackData: AffiliatePackSalesPageData = {
@@ -261,94 +261,98 @@ export const affiliatePackData: AffiliatePackSalesPageData = {
   guarantee: {
     badge: 'Risco Zero para você',
     days: 7,
-title: 'Garantia Incondicional de 7 Dias',
-description:
-'Acesse o código, explore as 4 páginas e teste os arquivos no seu computador. Se dentro de 7 dias você achar que o pack não encaixa no seu fluxo de trabalho, basta solicitar o reembolso direto na Hotmart e devolvemos 100% do seu investimento, sem perguntas.',
-platformSeal: 'Compra protegida e processada oficialmente pela Hotmart',
-},
-serviceOptions: [
-{
-id: 'deploy-only',
-name: 'Apenas Deploy',
-summary: 'Você edita os textos no data.ts e nós colocamos o site no ar (Vercel/Netlify ou domínio).',
-checkoutNote: 'Disponível como complemento no checkout',
-},
-{
-id: 'custom-only',
-name: 'Apenas Personalização',
-summary: 'Ajuste de textos, cores, imagens e links de afiliado/checkout entregue pronto para subir.',
-checkoutNote: 'Disponível como complemento no checkout',
-},
-{
-id: 'custom-and-deploy',
-name: 'Personalização + Deploy',
-badge: 'Mais procurado',
-summary: 'Configuração visual completa + publicação no ar para você começar a anunciar sem tocar em código.',
-checkoutNote: 'Disponível como complemento no checkout',
-},
-{
-id: 'full-restructure',
-name: 'Personalização Completa (Nova Estrutura)',
-summary: 'Reorganização ou criação de novas seções sob medida para a necessidade do seu produto.',
-checkoutNote: 'Selecionado no checkout ou alinhado após compra',
-},
-],
-clarity: {
-isTitle: 'O que este pacote É',
-isItems: [
-'Um pacote completo de 4 templates React + TS + CSS prontos para edição rápida',
-'Compra intermediada pela Hotmart com entrega automática, recibo e garantia de 7 dias',
-'Bônus de captura e link na bio incluídos no valor da oferta ($29.99 USD único)',
-],
-isNotTitle: 'O que este pacote NÃO é',
-isNotItems: [
-'Não está conectado a banco de dados ou painel administrativo complexo',
-'Não inclui domínio pago, hospedagem premium ou gestão de tráfego pago',
-'Não inclui redação de copywriting do zero (nos serviços, você envia os textos e links do produto)',
-],
-},
-faq: [
-{
-question: 'Onde eu escolho o pacote com deploy ou personalização?',
-answer:
-'Na própria página de checkout da Hotmart, logo antes de finalizar o pagamento. Esta página apresenta a base ($29 USD) e o escopo; os complementos ficam disponíveis para marcar lá.',
-},
-{
-question: 'Preciso saber programar em React ou TypeScript para usar o pack?',
-answer:
-'Não obrigatoriamente. Os textos, links e imagens ficam concentrados em um único arquivo (data.ts) com tutorial passo a passo na Hotmart. Se preferir não tocar em código, basta selecionar a opção de Personalização e Deploy no checkout.',
-},
-{
-question: 'Como sei que vou receber o código mesmo sem te conhecer pessoalmente?',
-answer:
-'A compra é processada oficialmente pela Hotmart, com recibo, acesso imediato liberado na área de membros (com aulas ensinando a baixar e rodar) e garantia incondicional de 7 dias pela própria plataforma.',
-},
-{
-question: 'Vou ter de pagar mensalidade de hospedagem ou domínio depois?',
-answer:
-'Não é obrigatório. Você pode hospedar gratuitamente em plataformas como Vercel ou Netlify (usando subdomínio grátis deles) e só investir em domínio próprio quando quiser personalizar a URL.',
-},
-{
-question: 'Isso substitui copywriting, tráfego pago ou garante vendas?',
-answer:
-'Não. Nenhuma estrutura converte sozinha sem oferta válida e tráfego qualificado. O pack elimina o gargalo técnico e de lentidão para você colocar campanhas no ar muito mais rápido.',
-},
-{
-question: 'Posso usar estas páginas para mais de um produto ou campanha?',
-answer:
-'Sim! Você pode duplicar o projeto e usar as estruturas em quantas campanhas próprias (como afiliado ou produtor) desejar, sem pagar licenças extras.',
-},
-{
-question: 'E se eu comprar e perceber que não encaixa no meu fluxo?',
-answer:
-'Você tem 7 dias de garantia incondicional pela Hotmart para pedir 100% do reembolso. Se tiver alguma dúvida técnica antes da compra, também pode chamar no WhatsApp.',
-},
-],
-closingCta: {
-title: 'Pronto para colocar sua próxima oferta no ar sem mensalidades?',
-subtitle:
-'Garanta agora o acesso completo às 4 páginas + tutoriais passo a passo com risco zero pela Hotmart.',
-buttonText: 'Garantir o Pack Conversão Pro agora',
-},
-footerNote: '© 2026 Lucas Manuel • Pack Conversão Pro. Todos os direitos reservados.',
-};
+    title: 'Garantia Incondicional de 7 Dias',
+    description:
+      'Acesse o código, explore as 4 páginas e teste os arquivos no seu computador. Se dentro de 7 dias você achar que o pack não encaixa no seu fluxo de trabalho, basta solicitar o reembolso direto na Hotmart e devolvemos 100% do seu investimento, sem perguntas.',
+    platformSeal: 'Compra protegida e processada oficialmente pela Hotmart',
+  },
+  serviceOptions: [
+    {
+      id: 'deploy-only',
+      name: 'Apenas Deploy',
+      summary:
+        'Você edita os textos no data.ts e nós colocamos o site no ar (Vercel/Netlify ou domínio).',
+      checkoutNote: 'Disponível como complemento no checkout',
+    },
+    {
+      id: 'custom-only',
+      name: 'Apenas Personalização',
+      summary:
+        'Ajuste de textos, cores, imagens e links de afiliado/checkout entregue pronto para subir.',
+      checkoutNote: 'Disponível como complemento no checkout',
+    },
+    {
+      id: 'custom-and-deploy',
+      name: 'Personalização + Deploy',
+      badge: 'Mais procurado',
+      summary:
+        'Configuração visual completa + publicação no ar para você começar a anunciar sem tocar em código.',
+      checkoutNote: 'Disponível como complemento no checkout',
+    },
+    {
+      id: 'full-restructure',
+      name: 'Personalização Completa (Nova Estrutura)',
+      summary:
+        'Reorganização ou criação de novas seções sob medida para a necessidade do seu produto.',
+      checkoutNote: 'Selecionado no checkout ou alinhado após compra',
+    },
+  ],
+  clarity: {
+    isTitle: 'O que este pacote É',
+    isItems: [
+      'Um pacote completo de 4 templates React + TS + CSS prontos para edição rápida',
+      'Compra intermediada pela Hotmart com entrega automática, recibo e garantia de 7 dias',
+      'Bônus de captura e link na bio incluídos no valor da oferta ($29.99 USD único)',
+    ],
+    isNotTitle: 'O que este pacote NÃO é',
+    isNotItems: [
+      'Não está conectado a banco de dados ou painel administrativo complexo',
+      'Não inclui domínio pago, hospedagem premium ou gestão de tráfego pago',
+      'Não inclui redação de copywriting do zero (nos serviços, você envia os textos e links do produto)',
+    ],
+  },
+  faq: [
+    {
+      question: 'Onde eu escolho o pacote com deploy ou personalização?',
+      answer:
+        'Na própria página de checkout da Hotmart, logo antes de finalizar o pagamento. Esta página apresenta a base ($29 USD) e o escopo; os complementos ficam disponíveis para marcar lá.',
+    },
+    {
+      question: 'Preciso saber programar em React ou TypeScript para usar o pack?',
+      answer:
+        'Não obrigatoriamente. Os textos, links e imagens ficam concentrados em um único arquivo (data.ts) com tutorial passo a passo na Hotmart. Se preferir não tocar em código, basta selecionar a opção de Personalização e Deploy no checkout.',
+    },
+    {
+      question: 'Como sei que vou receber o código mesmo sem te conhecer pessoalmente?',
+      answer:
+        'A compra é processada oficialmente pela Hotmart, com recibo, acesso imediato liberado na área de membros (com aulas ensinando a baixar e rodar) e garantia incondicional de 7 dias pela própria plataforma.',
+    },
+    {
+      question: 'Vou ter de pagar mensalidade de hospedagem ou domínio depois?',
+      answer:
+        'Não é obrigatório. Você pode hospedar gratuitamente em plataformas como Vercel ou Netlify (usando subdomínio grátis deles) e só investir em domínio próprio quando quiser personalizar a URL.',
+    },
+    {
+      question: 'Isso substitui copywriting, tráfego pago ou garante vendas?',
+      answer:
+        'Não. Nenhuma estrutura converte sozinha sem oferta válida e tráfego qualificado. O pack elimina o gargalo técnico e de lentidão para você colocar campanhas no ar muito mais rápido.',
+    },
+    {
+      question: 'Posso usar estas páginas para mais de um produto ou campanha?',
+      answer:
+        'Sim! Você pode duplicar o projeto e usar as estruturas em quantas campanhas próprias (como afiliado ou produtor) desejar, sem pagar licenças extras.',
+    },
+    {
+      question: 'E se eu comprar e perceber que não encaixa no meu fluxo?',
+      answer:
+        'Você tem 7 dias de garantia incondicional pela Hotmart para pedir 100% do reembolso. Se tiver alguma dúvida técnica antes da compra, também pode chamar no WhatsApp.',
+    },
+  ],
+  closingCta: {
+    title: 'Pronto para colocar sua próxima oferta no ar sem mensalidades?',
+    subtitle:
+      'Garanta agora o acesso completo às 4 páginas + tutoriais passo a passo com risco zero pela Hotmart.',
+    buttonText: 'Garantir o Pack Conversão Pro agora',
+  },
+  footerNote: '© 2026 Lucas Manuel • Pack Conversão Pro. Todos os direitos reservados.',
+}

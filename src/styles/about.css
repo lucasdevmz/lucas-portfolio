@@ -1,5 +1,5 @@
 .about-section {
-  background: var(--bg-secondary);
+  background: color-mix(in srgb, var(--bg-secondary) 65%, transparent);
 }
 
 .section-label {
