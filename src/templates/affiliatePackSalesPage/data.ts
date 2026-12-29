@@ -247,7 +247,7 @@ export const affiliatePackData: AffiliatePackSalesPageData = {
     badge: 'Quem desenvolveu',
     name: 'Lucas Manuel',
     role: 'Desenvolvedor Full Stack • Especialista em Interfaces Web & Conversão',
-    avatarUrl: '/images/autor_lucas.png',
+    avatarUrl: '/images/1000036212.png',
     bio: [
       'Desenvolvedor Full Stack focado em transformar necessidades comerciais em aplicações web rápidas, limpas e fáceis de manter.',
       'Criei o Pack Conversão Pro aplicando engenharia de frontend moderna (React, TypeScript e arquitetura modular) às regras práticas de resposta direta — para que afiliados, produtores e devs tenham páginas leves, sem código inchado e prontas para escalar.',

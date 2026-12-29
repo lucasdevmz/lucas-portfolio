@@ -10,9 +10,12 @@ import {
   ShieldCheck,
   X,
   MessageCircle,
-  Code2,
+  Zap,
+  Lock,
 } from 'lucide-react'
 import './LinkBio.css'
+import { BackgroundPattern } from '../../components/BackgroundPattern'
+import profiliImage from '/images/1000036212.png'
 
 interface BioLinkItem {
   id: string
@@ -69,28 +72,7 @@ export const LinkBio: React.FC = () => {
 
   return (
     <div className="lb-wrapper">
-      {/* Camada de fundo: Grade + Círculo dentro de cada célula + Brilho */}
-      <svg className="lb-bg-pattern" aria-hidden="true">
-        <defs>
-          <pattern id="lb-grid-circles" width="44" height="44" patternUnits="userSpaceOnUse">
-            <path
-              d="M 44 0 L 0 0 0 44"
-              fill="none"
-              stroke="rgba(148, 163, 184, 0.14)"
-              strokeWidth="1"
-            />
-            <circle
-              cx="22"
-              cy="22"
-              r="7"
-              fill="none"
-              stroke="rgba(16, 185, 129, 0.22)"
-              strokeWidth="1.2"
-            />
-          </pattern>
-        </defs>
-        <rect width="100%" height="100%" fill="url(#lb-grid-circles)" />
-      </svg>
+      <BackgroundPattern />
 
       <div className="lb-bg-glow" aria-hidden="true" />
 
@@ -99,7 +81,7 @@ export const LinkBio: React.FC = () => {
         <header className="lb-profile">
           <div className="lb-avatar-ring">
             <div className="lb-avatar">
-              <Code2 size={32} />
+              <img src={profiliImage} alt='profile image' />
             </div>
             <span className="lb-status-dot" title="Disponível" />
           </div>
@@ -116,8 +98,18 @@ export const LinkBio: React.FC = () => {
           </p>
 
           <div className="lb-pills">
-            <span>⚡ Carregamento Instantâneo</span>
-            <span>🔒 Compra Segura Hotmart</span>
+            <span style={{
+              display: 'flex',
+              flexDirection: 'row',
+              justifyContent: 'center',
+              alignItems: 'center'}}>
+              <Zap size={24} style={{marginRight: 4}}/> Carregamento Instantâneo</span>
+            <span style={{
+              display: 'flex',
+              flexDirection: 'row',
+              justifyContent: 'center',
+              alignItems: 'center'}}>
+                 <Lock size={24} style={{marginRight: 4}}/> Compra Segura Hotmart</span>
           </div>
         </header>
 
