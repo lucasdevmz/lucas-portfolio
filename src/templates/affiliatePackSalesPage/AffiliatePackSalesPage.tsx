@@ -19,6 +19,8 @@ import {
 } from 'lucide-react'
 import { affiliatePackData } from './data'
 import './AffiliatePackSalesPage.css'
+import { WhyBuySection } from './WhyBuySection'
+import { BackgroundPattern } from '../../components/BackgroundPattern'
 
 export const AffiliatePackSalesPage: React.FC = () => {
   const [openFaq, setOpenFaq] = useState<number | null>(0)
@@ -66,6 +68,7 @@ export const AffiliatePackSalesPage: React.FC = () => {
 
   return (
     <div className="ap-wrapper">
+      <BackgroundPattern />
       <header className="ap-header">
         <div className="ap-container ap-header-inner">
           <span className="ap-logo">{affiliatePackData.brandName}</span>
@@ -135,9 +138,11 @@ export const AffiliatePackSalesPage: React.FC = () => {
 
             <div className="ap-welcome-body">
               {affiliatePackData.welcomeStory.paragraphs.map((paragraph, idx) => (
-                <p key={idx}>{paragraph}</p>
+                <p key={idx} style={{ textAlign: 'center' }}>
+                  {paragraph}
+                </p>
               ))}
-              <blockquote className="ap-welcome-quote">
+              <blockquote style={{ fontStyle: 'italic' }} className="ap-welcome-quote">
                 {affiliatePackData.welcomeStory.highlightQuote}
               </blockquote>
             </div>
@@ -244,6 +249,8 @@ export const AffiliatePackSalesPage: React.FC = () => {
             </div>
           </div>
         </section>
+
+        <WhyBuySection />
 
         {/* 5. Produto Principal + Bónus */}
         <section id="incluso" className="ap-section">

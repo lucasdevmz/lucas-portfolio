@@ -57,7 +57,7 @@
   position: sticky;
   top: 0;
   z-index: 20;
-  background: rgba(8, 12, 18, 0.88);
+  background: transparent;
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--line);
 }

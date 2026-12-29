@@ -347,6 +347,27 @@ export const affiliatePackData: AffiliatePackSalesPageData = {
       answer:
         'Você tem 7 dias de garantia incondicional pela Hotmart para pedir 100% do reembolso. Se tiver alguma dúvida técnica antes da compra, também pode chamar no WhatsApp.',
     },
+    {
+      question:
+        'Consigo instalar meu Pixel (Facebook/Google/TikTok) e usar links de outras plataformas?',
+      answer:
+        'Sim. Como o código-fonte é 100% seu, você pode adicionar scripts de rastreamento (Meta Pixel, Google Tag Manager, TikTok Pixel) diretamente no ficheiro principal e apontar os botões para qualquer checkout (Hotmart, Kiwify, Monetizze, Braip) ou para o seu WhatsApp.',
+    },
+    {
+      question: 'Posso usar este pacote em mais de um produto ou oferta?',
+      answer:
+        'Sim! A sua licença é vitalícia e permite duplicar o projeto para criar quantas páginas de vendas, páginas de captura e links da bio você quiser para os seus próprios produtos ou campanhas como afiliado. Apenas não é permitida a revenda ou distribuição do código-fonte original.',
+    },
+    {
+      question: 'As páginas funcionam bem no telemóvel (mobile)?',
+      answer:
+        'Sim. Todo o pacote foi desenvolvido com foco total em dispositivos móveis, garantindo leitura confortável, carregamento ultrarrápido no 3G/4G e botões de compra bem posicionados para quem clica nos seus anúncios pelo telemóvel.',
+    },
+    {
+      question: 'E se eu tiver alguma dúvida durante a instalação ou não gostar do material?',
+      answer:
+        'Você conta com suporte direto da nossa equipa pelo e-mail equipeecomba@gmail.com, além das aulas passo a passo dentro da Hotmart. E, para sua total segurança, você tem 7 dias de garantia incondicional: se por qualquer motivo achar que não é para você, basta solicitar o reembolso total na própria plataforma.',
+    },
   ],
   closingCta: {
     title: 'Pronto para colocar sua próxima oferta no ar sem mensalidades?',
