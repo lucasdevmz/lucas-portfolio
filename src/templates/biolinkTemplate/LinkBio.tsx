@@ -42,7 +42,7 @@ const BIO_LINKS: BioLinkItem[] = [
     id: 'checkout',
     title: 'Garantir Acesso Agora ($29.99)',
     subtitle: 'Pagamento único • Acesso imediato ao código na Hotmart',
-    url: 'https://pay.hotmart.com/D109097840B',
+    url: 'https://pay.hotmart.com/D109097840B?checkoutMode=10',
     badge: '79% OFF',
     icon: <CreditCard size={20} />,
   },
