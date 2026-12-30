@@ -117,11 +117,11 @@ export interface AffiliatePackSalesPageData {
 export const affiliatePackData: AffiliatePackSalesPageData = {
   brandName: 'Pack Conversão Pro',
   platformName: 'Checkout Seguro na Hotmart',
-  canonicalUrl: 'https://lucasalface.com/pack-afiliados-produtores',
+  canonicalUrl: 'https://www.lucasalface.com/pack-conversao-pro',
   seoTitle: 'Pack Conversão Pro | Páginas de Vendas Rápidas Sem Mensalidade',
   seoDescription:
     'Coloque páginas de vendas com e sem vídeo no ar em minutos. Código limpo em React + TypeScript, sem mensalidade de plataformas e compra segura na Hotmart.',
-  ogImage: 'https://lucasalface.com/images/pack-afiliados-og.jpg',
+  ogImage: 'https://www.lucasalface.com/images/og-pack-conversao-pro.jpg',
   checkoutUrl: 'https://pay.hotmart.com/D109097840B?checkoutMode=10',
   whatsappNumber: '258875397902',
   pricing: {
@@ -336,16 +336,6 @@ export const affiliatePackData: AffiliatePackSalesPageData = {
       question: 'Isso substitui copywriting, tráfego pago ou garante vendas?',
       answer:
         'Não. Nenhuma estrutura converte sozinha sem oferta válida e tráfego qualificado. O pack elimina o gargalo técnico e de lentidão para você colocar campanhas no ar muito mais rápido.',
-    },
-    {
-      question: 'Posso usar estas páginas para mais de um produto ou campanha?',
-      answer:
-        'Sim! Você pode duplicar o projeto e usar as estruturas em quantas campanhas próprias (como afiliado ou produtor) desejar, sem pagar licenças extras.',
-    },
-    {
-      question: 'E se eu comprar e perceber que não encaixa no meu fluxo?',
-      answer:
-        'Você tem 7 dias de garantia incondicional pela Hotmart para pedir 100% do reembolso. Se tiver alguma dúvida técnica antes da compra, também pode chamar no WhatsApp.',
     },
     {
       question:

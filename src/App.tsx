@@ -10,7 +10,7 @@ import ContactSection from './sections/ContactSection'
 import Footer from './components/Footer'
 
 function App() {
-  if (window.location.pathname.replace(/\/+$/, '') === '/pack-afiliados-produtores') {
+  if (window.location.pathname.replace(/\/+$/, '') === '/pack-conversao-pro') {
     return <AffiliatePackSalesPage />
   } else if (window.location.pathname.replace(/\/+$/, '') === '/link-bio') {
     return <LinkBio />

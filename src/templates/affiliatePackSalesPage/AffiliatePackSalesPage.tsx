@@ -53,10 +53,11 @@ export const AffiliatePackSalesPage: React.FC = () => {
     upsertMeta('property', 'og:description', affiliatePackData.seoDescription)
     upsertMeta('property', 'og:url', affiliatePackData.canonicalUrl)
     upsertMeta('property', 'og:type', 'website')
+    upsertMeta('name', 'twitter:card', 'summary_large_image')
 
-    if (affiliatePackData.ogImage) {
-      upsertMeta('property', 'og:image', affiliatePackData.ogImage)
-    }
+    const ogImageUrl =
+      affiliatePackData.ogImage || 'https://lucasalface.com'
+    upsertMeta('property', 'og:image', ogImageUrl)
 
     let canonical = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null
     if (!canonical) {
@@ -65,6 +66,48 @@ export const AffiliatePackSalesPage: React.FC = () => {
       document.head.appendChild(canonical)
     }
     canonical.href = affiliatePackData.canonicalUrl
+
+    // Dados Estruturados JSON-LD (Schema.org Product)
+    const scriptId = 'pack-conversao-pro-jsonld'
+    let script = document.getElementById(scriptId) as HTMLScriptElement | null
+    if (!script) {
+      script = document.createElement('script')
+      script.id = scriptId
+      script.type = 'application/ld+json'
+      document.head.appendChild(script)
+    }
+
+    script.textContent = JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'Product',
+      name: affiliatePackData.seoTitle,
+      image: [ogImageUrl],
+      description: affiliatePackData.seoDescription,
+      brand: {
+        '@type': 'Brand',
+        name: affiliatePackData.author.name,
+      },
+      offers: {
+        '@type': 'Offer',
+        url: affiliatePackData.canonicalUrl,
+        priceCurrency: 'USD',
+        price: '29.99',
+        priceValidUntil: '2027-12-31',
+        availability: 'https://schema.org',
+        seller: {
+          '@type': 'Person',
+          name: affiliatePackData.author.name,
+        },
+      },
+    })
+
+    return () => {
+      document.title = 'Lucas Manuel | Desenvolvedor Full Stack'
+      const existingScript = document.getElementById(scriptId)
+      if (existingScript) {
+        existingScript.remove()
+      }
+    }
   }, [])
 
   return (
