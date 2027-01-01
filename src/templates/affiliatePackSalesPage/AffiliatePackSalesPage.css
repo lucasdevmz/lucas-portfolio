@@ -13,13 +13,6 @@
   min-height: 100vh;
   background: var(--bg);
   color: var(--ink);
-  font-family:
-    Inter,
-    -apple-system,
-    BlinkMacSystemFont,
-    'Segoe UI',
-    Roboto,
-    sans-serif;
   font-size: 16px;
   line-height: 1.65;
 }
@@ -56,11 +49,53 @@
 .ap-header {
   position: sticky;
   top: 0;
-  z-index: 20;
-  background: transparent;
+  z-index: 50;
+  background: rgba(10, 14, 18, 0.85);
   backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid rgba(16, 185, 129, 0.15);
+  padding: 0.85rem 0;
 }
+
+.ap-header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.ap-logo-link {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.ap-logo-link:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+.ap-header-logo {
+  height: 44px;
+  width: auto;
+  max-width: 220px;
+  object-fit: contain;
+  display: block;
+}
+
+/* Ajuste para telas de celular */
+@media (max-width: 640px) {
+  .ap-header-logo {
+    height: 36px;
+    max-width: 165px;
+  }
+
+  .ap-header-btn {
+    padding: 0.55rem 0.9rem;
+    font-size: 0.85rem;
+  }
+}
+
 
 .ap-header-inner {
   height: 68px;

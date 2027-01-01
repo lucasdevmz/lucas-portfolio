@@ -66,21 +66,22 @@ export interface GuaranteeSectionData {
 }
 
 export interface AffiliatePackSalesPageData {
-  brandName: string
-  platformName: string
-  canonicalUrl: string
-  seoTitle: string
-  seoDescription: string
-  ogImage?: string
-  checkoutUrl: string
-  whatsappNumber: string
+  logo: string;
+  brandName: string;
+  platformName: string;
+  canonicalUrl: string;
+  seoTitle: string;
+  seoDescription: string;
+  ogImage?: string;
+  checkoutUrl: string;
+  whatsappNumber: string;
   pricing: {
-    anchorValueUsd: string
-    currentPriceUsd: string
-    billingLabel: string
-    valueBreakdownNote: string
-    checkoutSelectionNote: string
-    primaryCheckoutCta: string
+    anchorValueUsd: string;
+    currentPriceUsd: string;
+    billingLabel: string;
+    valueBreakdownNote: string;
+    checkoutSelectionNote: string;
+    primaryCheckoutCta: string;
   }
   hero: {
     eyebrow: string
@@ -115,6 +116,7 @@ export interface AffiliatePackSalesPageData {
 }
 
 export const affiliatePackData: AffiliatePackSalesPageData = {
+  logo: '/images/logo.png',
   brandName: 'Pack Conversão Pro',
   platformName: 'Checkout Seguro na Hotmart',
   canonicalUrl: 'https://www.lucasalface.com/pack-conversao-pro',

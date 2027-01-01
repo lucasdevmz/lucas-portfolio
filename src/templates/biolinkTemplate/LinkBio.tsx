@@ -7,7 +7,6 @@ import {
   Users,
   ArrowUpRight,
   CheckCircle2,
-  ShieldCheck,
   X,
   MessageCircle,
   Zap,
@@ -15,7 +14,8 @@ import {
 } from 'lucide-react'
 import './LinkBio.css'
 import { BackgroundPattern } from '../../components/BackgroundPattern'
-import profiliImage from '/images/1000036212.png'
+import profiliImage from '/images/logo_curto.jpg'
+import { GuaranteeSealSvg } from '../affiliatePackSalesPage/GuaranteeSealSvg'
 
 interface BioLinkItem {
   id: string
@@ -34,7 +34,7 @@ const AFFILIATE_RECRUITING_URL =
 const BIO_LINKS: BioLinkItem[] = [
   {
     id: 'sales-page',
-    title: 'Página de Vendas Oficial',
+    title: 'Página de vendas oficial',
     subtitle: 'Veja as 4 páginas por dentro, bônus e garantia de 7 dias',
     url: 'https://go.hotmart.com/D109097840B',
     badge: 'MAIS ACESSADO',
@@ -43,23 +43,23 @@ const BIO_LINKS: BioLinkItem[] = [
   },
   {
     id: 'checkout',
-    title: 'Garantir Acesso Agora ($29.99)',
-    subtitle: 'Pagamento único • Acesso imediato ao código na Hotmart',
+    title: 'Garantir acesso agora por apenas $29.99',
+    subtitle: 'Pagamento único e acesso imediato ao código',
     url: 'https://pay.hotmart.com/D109097840B?checkoutMode=10',
     badge: '79% OFF',
     icon: <CreditCard size={20} />,
   },
   {
     id: 'product-page',
-    title: 'Página do Produto na Hotmart',
+    title: 'Página do produto na Hotmart',
     subtitle: 'Detalhes técnicos, entregáveis e serviços opcionais',
     url: 'https://go.hotmart.com/D109097840B?dp=1',
     icon: <Package size={20} />,
   },
   {
     id: 'affiliates',
-    title: 'Seja Afiliado — 50% de Comissão',
-    subtitle: 'Lucre divulgando o Pack Conversão Pro + Ranking Mensal',
+    title: 'Seja afiliado e ganhe 50% de comissão',
+    subtitle: `Lucre divulgando o Pack Conversão Pro para produtores, coprodutores e afiliados`,
     url: AFFILIATE_RECRUITING_URL,
     badge: 'PARCERIA',
     icon: <Users size={20} />,
@@ -91,10 +91,9 @@ export const LinkBio: React.FC = () => {
             <span>PACK CONVERSÃO PRO</span>
           </div>
 
-          <h1 className="lb-name">Lucas Manuel</h1>
+          <h1 className="lb-name">Páginas de vendas rápidas que transformam cliques em lucro</h1>
           <p className="lb-bio">
-            Estruturas de alta conversão em <strong>React + TypeScript</strong> para produtores,
-            afiliados e negócios digitais. Zero mensalidade.
+            Estruturas prontas em <strong>React + TypeScript</strong> para produtores, afiliados e negócios digitais. Carregamento instantâneo e zero mensalidade.
           </p>
 
           <div className="lb-pills">
@@ -173,11 +172,13 @@ export const LinkBio: React.FC = () => {
 
         {/* Rodapé */}
         <footer className="lb-footer">
-          <div className="lb-footer-trust">
-            <ShieldCheck size={16} />
-            <span>Garantia incondicional de 7 dias • Suporte oficial</span>
-          </div>
-          <p>© {new Date().getFullYear()} Lucas Manuel • Pack Conversão Pro</p>
+          <div className="ap-container lb-footer-trust ap-footer-inner">
+                   <GuaranteeSealSvg size={112} className="ap-footer-seal" />
+                   <p className="ap-footer-trust">
+                     Compra 100% segura
+                   </p>
+                   <p>© {new Date().getFullYear()} Lucas Manuel • Pack Conversão Pro</p>
+                 </div>
         </footer>
       </main>
 
@@ -243,13 +244,13 @@ export const LinkBio: React.FC = () => {
                 rel="noopener noreferrer"
                 className="lb-btn-primary"
               >
-                <span>Solicitar Afiliação na Hotmart</span>
+                <span>Solicitar afiliação na Hotmart</span>
                 <ArrowUpRight size={18} />
               </a>
 
               <a href="mailto:equipeecomba@gmail.com" className="lb-btn-secondary">
                 <MessageCircle size={17} />
-                <span>Falar com Suporte (equipeecomba@gmail.com)</span>
+                <span>Falar com suporte de afiliados</span>
               </a>
             </div>
           </div>

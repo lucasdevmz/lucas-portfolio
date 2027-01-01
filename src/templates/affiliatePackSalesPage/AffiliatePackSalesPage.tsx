@@ -22,6 +22,7 @@ import './AffiliatePackSalesPage.css'
 import { WhyBuySection } from './WhyBuySection'
 import { BackgroundPattern } from '../../components/BackgroundPattern'
 import { GuaranteeSealSvg } from './GuaranteeSealSvg'
+import { LogoPackConversaoPro } from '../../components/LogoPackConversaoPro';
 
 export const AffiliatePackSalesPage: React.FC = () => {
   const [openFaq, setOpenFaq] = useState<number | null>(0)
@@ -31,8 +32,8 @@ export const AffiliatePackSalesPage: React.FC = () => {
     setImgErrors((prev) => ({ ...prev, [key]: true }))
   }
 
-  const whatsappUrl = `https://wa.me/${affiliatePackData.whatsappNumber}?text=${encodeURIComponent(
-    `Olá! Vi o *${affiliatePackData.brandName}* (${affiliatePackData.canonicalUrl}) e quero tirar uma dúvida antes do checkout da Hotmart.`,
+  const whatsappUrl = `https://wa.me/${affiliatePackData.whatsappNumber}'?text='${encodeURIComponent(
+    `Olá! Vi o *${affiliatePackData.brandName}* ${affiliatePackData.canonicalUrl} e quero tirar uma dúvida antes do checkout da Hotmart.`,
   )}`
 
   useEffect(() => {
@@ -113,19 +114,23 @@ export const AffiliatePackSalesPage: React.FC = () => {
   return (
     <div className="ap-wrapper">
       <BackgroundPattern />
-      <header className="ap-header">
-        <div className="ap-container ap-header-inner">
-          <span className="ap-logo">{affiliatePackData.brandName}</span>
-          <a
-            href={affiliatePackData.checkoutUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="ap-header-btn"
-          >
-            Quero meu pacote de vendas agora
-          </a>
-        </div>
-      </header>
+<header className="ap-header">
+  <div className="ap-container ap-header-inner">
+    <a href="#" className="ap-logo-link" aria-label={affiliatePackData.brandName}>
+      <LogoPackConversaoPro className="ap-header-logo" />
+    </a>
+
+    <a
+      href={affiliatePackData.checkoutUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="ap-header-btn"
+    >
+      Quero meu pacote de vendas agora
+    </a>
+  </div>
+</header>
+
 
       <main>
         {/* 1. Hero (Atenção: Resultado + Prazo + Quebra de Objeção) */}
