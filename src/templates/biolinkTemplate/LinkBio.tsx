@@ -93,7 +93,8 @@ export const LinkBio: React.FC = () => {
 
           <h1 className="lb-name">Páginas de vendas rápidas que transformam cliques em lucro</h1>
           <p className="lb-bio">
-            Estruturas prontas em <strong>React + TypeScript</strong> para produtores, afiliados e negócios digitais. Carregamento instantâneo e zero mensalidade.
+            Estruturas prontas em <strong>React + TypeScript</strong> para produtores, afiliados e
+            negócios digitais. Carregamento instantâneo e zero mensalidade.
           </p>
 
           <div className="lb-pills">
@@ -173,12 +174,10 @@ export const LinkBio: React.FC = () => {
         {/* Rodapé */}
         <footer className="lb-footer">
           <div className="ap-container lb-footer-trust ap-footer-inner">
-                   <GuaranteeSealSvg size={112} className="ap-footer-seal" />
-                   <p className="ap-footer-trust">
-                     Compra 100% segura
-                   </p>
-                   <p>© {new Date().getFullYear()} Lucas Manuel • Pack Conversão Pro</p>
-                 </div>
+            <GuaranteeSealSvg size={112} className="ap-footer-seal" />
+            <p className="ap-footer-trust">Compra 100% segura</p>
+            <p>© {new Date().getFullYear()} Lucas Manuel • Pack Conversão Pro</p>
+          </div>
         </footer>
       </main>
 

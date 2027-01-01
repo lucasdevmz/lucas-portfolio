@@ -22,7 +22,7 @@ import './AffiliatePackSalesPage.css'
 import { WhyBuySection } from './WhyBuySection'
 import { BackgroundPattern } from '../../components/BackgroundPattern'
 import { GuaranteeSealSvg } from './GuaranteeSealSvg'
-import { LogoPackConversaoPro } from '../../components/LogoPackConversaoPro';
+import { LogoPackConversaoPro } from '../../components/LogoPackConversaoPro'
 
 export const AffiliatePackSalesPage: React.FC = () => {
   const [openFaq, setOpenFaq] = useState<number | null>(0)
@@ -56,8 +56,7 @@ export const AffiliatePackSalesPage: React.FC = () => {
     upsertMeta('property', 'og:type', 'website')
     upsertMeta('name', 'twitter:card', 'summary_large_image')
 
-    const ogImageUrl =
-      affiliatePackData.ogImage || 'https://lucasalface.com'
+    const ogImageUrl = affiliatePackData.ogImage || 'https://lucasalface.com'
     upsertMeta('property', 'og:image', ogImageUrl)
 
     let canonical = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null
@@ -114,23 +113,22 @@ export const AffiliatePackSalesPage: React.FC = () => {
   return (
     <div className="ap-wrapper">
       <BackgroundPattern />
-<header className="ap-header">
-  <div className="ap-container ap-header-inner">
-    <a href="#" className="ap-logo-link" aria-label={affiliatePackData.brandName}>
-      <LogoPackConversaoPro className="ap-header-logo" />
-    </a>
+      <header className="ap-header">
+        <div className="ap-container ap-header-inner">
+          <a href="#" className="ap-logo-link" aria-label={affiliatePackData.brandName}>
+            <LogoPackConversaoPro className="ap-header-logo" />
+          </a>
 
-    <a
-      href={affiliatePackData.checkoutUrl}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="ap-header-btn"
-    >
-      Quero meu pacote de vendas agora
-    </a>
-  </div>
-</header>
-
+          <a
+            href={affiliatePackData.checkoutUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="ap-header-btn"
+          >
+            Quero meu pacote de vendas agora
+          </a>
+        </div>
+      </header>
 
       <main>
         {/* 1. Hero (Atenção: Resultado + Prazo + Quebra de Objeção) */}

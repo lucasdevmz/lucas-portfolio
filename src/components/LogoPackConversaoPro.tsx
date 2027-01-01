@@ -1,5 +1,5 @@
 interface LogoProps {
-  className?: string;
+  className?: string
 }
 
 export const LogoPackConversaoPro: React.FC<LogoProps> = ({ className = 'ap-header-logo' }) => (
@@ -80,4 +80,4 @@ export const LogoPackConversaoPro: React.FC<LogoProps> = ({ className = 'ap-head
       <tspan fill="#FFFFFF">Pro</tspan>
     </text>
   </svg>
-);
+)

@@ -66,22 +66,22 @@ export interface GuaranteeSectionData {
 }
 
 export interface AffiliatePackSalesPageData {
-  logo: string;
-  brandName: string;
-  platformName: string;
-  canonicalUrl: string;
-  seoTitle: string;
-  seoDescription: string;
-  ogImage?: string;
-  checkoutUrl: string;
-  whatsappNumber: string;
+  logo: string
+  brandName: string
+  platformName: string
+  canonicalUrl: string
+  seoTitle: string
+  seoDescription: string
+  ogImage?: string
+  checkoutUrl: string
+  whatsappNumber: string
   pricing: {
-    anchorValueUsd: string;
-    currentPriceUsd: string;
-    billingLabel: string;
-    valueBreakdownNote: string;
-    checkoutSelectionNote: string;
-    primaryCheckoutCta: string;
+    anchorValueUsd: string
+    currentPriceUsd: string
+    billingLabel: string
+    valueBreakdownNote: string
+    checkoutSelectionNote: string
+    primaryCheckoutCta: string
   }
   hero: {
     eyebrow: string

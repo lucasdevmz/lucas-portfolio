@@ -67,7 +67,9 @@
   display: inline-flex;
   align-items: center;
   flex-shrink: 0;
-  transition: opacity 0.2s ease, transform 0.2s ease;
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
 }
 
 .ap-logo-link:hover {
@@ -95,7 +97,6 @@
     font-size: 0.85rem;
   }
 }
-
 
 .ap-header-inner {
   height: 68px;
